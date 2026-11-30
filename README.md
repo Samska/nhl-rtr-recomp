@@ -52,8 +52,6 @@ Mods, off by default:
 - **New teams**: the NORTH AMERICA, WORLD and NHL ELITE all-star teams become Vegas, Seattle
   and Minnesota with 2025-26 rosters (`mods_src/newteams`). Columbus does not fit: the other
   slots are the game's own teams and your custom team. Works with or without the roster mod.
-- **Portugues (Brasil)**: menus in Brazilian Portuguese (no accents: the game font has none;
-  some words are abbreviated to fit).
 - **HD Texture Packs**: see below.
 
 All of them are built from your disc at install time; the disc itself is never modified.
@@ -80,9 +78,8 @@ rumble itself; turn VIBRATION off in the game's Options to stop it.
   `patches/`, verifies the disc, recompiles the game EXE and the FRONT.BIN / INGAME.BIN
   overlays to C in `generated/` (never committed; overlays declared in `aot/overlays.json`),
   builds `build-release\NHL_Rock_the_Rink_Recompiled.exe` and copies the defaults from `config/`.
-- **Content mods**: `mods_src/roster` and `mods_src/ptbr` read FRONT.BIN and SLUS_010.85 from
-  your disc and write the mod packages (gitignored). The translation tables store only the
-  Portuguese text, keyed by a hash of each original string.
+- **Content mods**: `mods_src/roster` and `mods_src/newteams` read FRONT.BIN from
+  your disc and write the mod packages (gitignored).
 - **HD textures (optional)**: download the official
   [Real-ESRGAN ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0)
   Windows build and extract it to `tools_ext\realesrgan\`. In the launcher's Mods page enable

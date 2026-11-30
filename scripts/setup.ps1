@@ -27,40 +27,40 @@ Set-Location $root
 function Step($msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
 function Run {
     & $args[0] $args[1..($args.Count - 1)]
-    if ($LASTEXITCODE -ne 0) { throw "Falhou (exit $LASTEXITCODE): $($args -join ' ')" }
+    if ($LASTEXITCODE -ne 0) { throw "Failed (exit $LASTEXITCODE): $($args -join ' ')" }
 }
 
-Step 'Verificando pre-requisitos'
+Step 'Checking prerequisites'
 foreach ($tool in 'git', 'python') {
-    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) { throw "$tool nao encontrado no PATH. Veja o README." }
+    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) { throw "$tool not found on PATH. See the README." }
 }
 $pyver = & python -c "import sys; print(sys.version_info >= (3, 11))"
-if ($pyver -ne 'True') { throw 'Python 3.11 ou mais novo e necessario.' }
+if ($pyver -ne 'True') { throw 'Python 3.11 or newer is required.' }
 $cue = (Resolve-Path $Disc -ErrorAction Stop).Path
-if ([IO.Path]::GetExtension($cue) -ne '.cue') { throw "Passe o arquivo .cue do seu dump (recebido: $cue)" }
+if ([IO.Path]::GetExtension($cue) -ne '.cue') { throw "Pass the .cue file of your dump (got: $cue)" }
 
-Step 'Baixando submodulos (psxrecomp, recomp-ui)'
+Step 'Fetching submodules (psxrecomp, recomp-ui)'
 Run git submodule update --init --recursive
 
-Step 'Aplicando patch local do psxrecomp'
+Step 'Applying local psxrecomp patch'
 $patch = Join-Path $root 'patches\psxrecomp-test-registration.patch'
 & git -C psxrecomp apply --reverse --check $patch 2>$null
-if ($LASTEXITCODE -ne 0) { Run git -C psxrecomp apply $patch } else { Write-Host 'ja aplicado' }
+if ($LASTEXITCODE -ne 0) { Run git -C psxrecomp apply $patch } else { Write-Host 'already applied' }
 
-Step 'Preparando toolchain (clang + cmake, cache compartilhado)'
+Step 'Preparing toolchain (clang + cmake, shared cache)'
 $tc = & python psxrecomp\psxrecomp_cli.py ensure-toolchain --project-root . 2>&1 | Tee-Object -Variable tcLog
-if ($LASTEXITCODE -ne 0) { $tcLog | Write-Host; throw 'ensure-toolchain falhou' }
+if ($LASTEXITCODE -ne 0) { $tcLog | Write-Host; throw 'ensure-toolchain failed' }
 $bin = ($tcLog | Select-String 'Toolchain ready: (.+)$' | Select-Object -Last 1).Matches.Groups[1].Value.Trim()
-if (-not $bin) { throw 'Nao consegui descobrir a pasta do toolchain.' }
+if (-not $bin) { throw 'Could not find the toolchain folder.' }
 $env:PSXRECOMP_TOOLCHAIN_DIR = Split-Path -Parent $bin
 $env:Path = "$bin;$env:Path"
 # Bundled fmt 9.1.1 + clang 22 + FMT_HEADER_ONLY fails consteval; same flag the original build used.
 $env:CXXFLAGS = '-DFMT_CONSTEVAL='
 
-Step 'Verificando o disco'
+Step 'Verifying the disc'
 Run python psxrecomp\psxrecomp_cli.py verify-disc --config game.toml --project-root . --disc $cue
 
-Step 'Ligando o disco em disc\'
+Step 'Linking the disc into disc\'
 New-Item -ItemType Directory -Force disc | Out-Null
 $srcDir = Split-Path -Parent $cue
 foreach ($line in Get-Content $cue) {
@@ -74,20 +74,20 @@ foreach ($line in Get-Content $cue) {
 }
 Copy-Item $cue 'disc\NHL Rock the Rink.cue' -Force
 
-Step 'Recompilando o jogo a partir do SEU disco (gera generated\, demora)'
+Step 'Recompiling the game from YOUR disc (writes generated\, takes a while)'
 Run python psxrecomp\psxrecomp_cli.py generate --config game.toml --project-root . --disc 'disc\NHL Rock the Rink.cue'
 
-Step 'Compilando o executavel (demora)'
+Step 'Building the executable (takes a while)'
 Run python psxrecomp\psxrecomp_cli.py rebuild --config game.toml --project-root . --build-dir build-release --no-pgo `
     '--cmake-extra=-DCMAKE_CXX_FLAGS=-DFMT_CONSTEVAL='
 
-Step 'Instalando configuracoes padrao (so na primeira vez)'
+Step 'Installing default settings (first run only)'
 if (-not (Test-Path 'build-release\settings.toml')) { Copy-Item 'config\settings.toml' 'build-release\settings.toml' }
 New-Item -ItemType Directory -Force 'build-release\mods' | Out-Null
 if (-not (Test-Path 'build-release\mods\state.toml')) { Copy-Item 'config\mods-state.toml' 'build-release\mods\state.toml' }
 
 $exe = Join-Path $root 'build-release\NHL_Rock_the_Rink_Recompiled.exe'
-if (-not (Test-Path $exe)) { throw "Build terminou mas $exe nao existe." }
+if (-not (Test-Path $exe)) { throw "Build finished but $exe does not exist." }
 $discArg = Join-Path $root 'disc\NHL Rock the Rink.cue'
 if (-not $NoShortcut) {
     $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'NHL Rock the Rink (Recomp).lnk'))
@@ -96,6 +96,6 @@ if (-not $NoShortcut) {
     $lnk.WorkingDirectory = Split-Path -Parent $exe
     $lnk.Save()
 }
-Step 'Pronto!'
-if (-not $NoShortcut) { Write-Host 'Atalho criado na Area de Trabalho.' }
-Write-Host "Para jogar, rode:`n  & `"$exe`" --game game.toml --disc `"$discArg`" --no-launcher  (a partir de build-release\)"
+Step 'Done!'
+if (-not $NoShortcut) { Write-Host 'Desktop shortcut created.' }
+Write-Host "To play, run:`n  & `"$exe`" --game game.toml --disc `"$discArg`" --no-launcher  (from build-release\)"

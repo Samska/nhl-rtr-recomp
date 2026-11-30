@@ -6,6 +6,8 @@
  */
 #include "mod_plugins.h"
 
+#include <string.h>
+
 static void nhl_widescreen_activate(void) {
     (void)psx_mod_set_fixed_display_aspect(16, 9);
 }
@@ -39,22 +41,26 @@ PSX_MOD_CONSTRUCTOR(nhl_select_menu_provider) {
     (void)psx_menu_set_provider(recomp_ui_psx_menu_provider());
 }
 
-/* Shared upgrades (NHL Challenge): skate / gear / stick upgrades are stored per
- * team, so switching teams loses them. The profile's team table in main RAM has
+/* Shared progress (NHL Challenge). The profile's team table in main RAM holds
  * one 16-byte record per team: +0 status (0 locked, 1 unlocked, 3 beaten),
- * +1 skates, +2 gear, +3 stick, each 0x00 or 0xLL for level L (1..3); the
- * all-star teams hold 0x0f. This plugin keeps the three bytes equal on every
- * team: the first time a profile is seen it takes the best level per item, and
- * afterwards any change on one team (an upgrade won, or one staked and lost) is
- * copied to all of them. The game saves the table as it is, so upgrades shared
- * while the mod is on stay on every team. */
+ * +1..+3 skate / gear / stick upgrades (0x00 or 0xLL for level L; the all-star
+ * teams hold 0x0f), then the tournament results and championship unlocks.
+ * Everything after +0 is kept per team by the game, so a new team starts the
+ * championship from zero. This plugin keeps bytes +1..+15 identical on every
+ * team: the first time a profile is seen it takes the most advanced team's
+ * record, and afterwards any change on one team (a game or tournament won, an
+ * upgrade won or staked and lost, a championship unlocked) is copied to all of
+ * them. The game saves the table as it is, so progress shared while the mod is
+ * on stays on every team. */
 #define NHL_PROFILE_NAME 0x80091338u
 #define NHL_TEAM_TABLE   0x800913b8u
 #define NHL_TEAM_COUNT   42
 #define NHL_TEAM_STRIDE  16u
+#define NHL_SHARED_FIRST 1
+#define NHL_SHARED_BYTES 15
 
 static int s_shared_valid = 0;
-static uint8_t s_shared[3];
+static uint8_t s_shared[NHL_SHARED_BYTES];
 static uint32_t s_shared_profile = 0;
 
 static int upgrade_byte_ok(uint8_t v) {
@@ -72,43 +78,56 @@ static uint32_t profile_name_hash(void) {
     return h == 2166136261u ? 0 : h;
 }
 
+/* How far a team got: championship unlocks first, then tournament results,
+ * then upgrade levels. */
+static unsigned progress_score(const uint8_t* r) {
+    unsigned unlocks = 0, results = 0, items = 0;
+    for (int k = 8; k < 16; ++k) unlocks += (r[k] & 15) + (r[k] >> 4);
+    for (int k = 4; k < 8; ++k) results += (r[k] & 15) + (r[k] >> 4);
+    for (int k = 1; k < 4; ++k) items += r[k] & 15;
+    return unlocks * 4096u + results * 64u + items;
+}
+
 static void nhl_shared_upgrades_vblank(void) {
-    uint8_t rec[NHL_TEAM_COUNT][4];
+    uint8_t rec[NHL_TEAM_COUNT][NHL_TEAM_STRIDE];
+    int shared_team[NHL_TEAM_COUNT];
     const uint32_t profile = profile_name_hash();
     if (!profile) { s_shared_valid = 0; return; }
     /* Only act on a table that looks like the profile's: anything else (a
      * profile being loaded or cleared) is left alone. */
     for (int t = 0; t < NHL_TEAM_COUNT; ++t) {
-        for (int k = 0; k < 4; ++k)
+        for (unsigned k = 0; k < NHL_TEAM_STRIDE; ++k)
             rec[t][k] = psx_mod_read_byte(NHL_TEAM_TABLE + t * NHL_TEAM_STRIDE + k);
         if (rec[t][0] > 3) { s_shared_valid = 0; return; }
         for (int k = 1; k < 4; ++k)
             if (!upgrade_byte_ok(rec[t][k])) { s_shared_valid = 0; return; }
+        shared_team[t] = rec[t][1] != 0x0f;   /* all-star records stay as they are */
     }
     if (!s_shared_valid || profile != s_shared_profile) {
-        for (int k = 0; k < 3; ++k) {
-            uint8_t best = 0;
-            for (int t = 0; t < NHL_TEAM_COUNT; ++t) {
-                const uint8_t v = rec[t][k + 1];
-                if (v != 0x0f && v > best) best = v;
-            }
-            s_shared[k] = best;
-        }
+        int best = -1;
+        for (int t = 0; t < NHL_TEAM_COUNT; ++t)
+            if (shared_team[t] && (best < 0 ||
+                progress_score(rec[t]) > progress_score(rec[best]))) best = t;
+        if (best < 0) return;
+        memcpy(s_shared, rec[best] + NHL_SHARED_FIRST, NHL_SHARED_BYTES);
         s_shared_valid = 1;
         s_shared_profile = profile;
     } else {
-        for (int k = 0; k < 3; ++k)
-            for (int t = 0; t < NHL_TEAM_COUNT; ++t) {
-                const uint8_t v = rec[t][k + 1];
-                if (v != 0x0f && v != s_shared[k]) { s_shared[k] = v; break; }
+        /* The team in play is the one whose record changed: adopt its record. */
+        for (int t = 0; t < NHL_TEAM_COUNT; ++t)
+            if (shared_team[t] &&
+                memcmp(rec[t] + NHL_SHARED_FIRST, s_shared, NHL_SHARED_BYTES) != 0) {
+                memcpy(s_shared, rec[t] + NHL_SHARED_FIRST, NHL_SHARED_BYTES);
+                break;
             }
     }
-    for (int t = 0; t < NHL_TEAM_COUNT; ++t)
-        for (int k = 0; k < 3; ++k) {
-            const uint8_t v = rec[t][k + 1];
-            if (v != 0x0f && v != s_shared[k])
-                psx_mod_write_byte(NHL_TEAM_TABLE + t * NHL_TEAM_STRIDE + k + 1, s_shared[k]);
-        }
+    for (int t = 0; t < NHL_TEAM_COUNT; ++t) {
+        if (!shared_team[t]) continue;
+        for (int k = 0; k < NHL_SHARED_BYTES; ++k)
+            if (rec[t][NHL_SHARED_FIRST + k] != s_shared[k])
+                psx_mod_write_byte(NHL_TEAM_TABLE + t * NHL_TEAM_STRIDE + NHL_SHARED_FIRST + k,
+                                   s_shared[k]);
+    }
 }
 
 static void nhl_shared_upgrades_reset(void) { s_shared_valid = 0; }

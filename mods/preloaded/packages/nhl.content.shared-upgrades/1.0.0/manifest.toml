@@ -3,7 +3,7 @@ id = "nhl.content.shared-upgrades"
 version = "1.0.0"
 name = "Shared upgrades"
 author = "local"
-description = "NHL Challenge: skate, gear and stick upgrades count for every team, so switching teams keeps them."
+description = "NHL Challenge: upgrades, tournament results and unlocked championships count for every team, so switching teams keeps your progress."
 resolver = "declarative"
 save_compatibility = "shared"
 
@@ -13,7 +13,7 @@ game_id = "SLUS-01085"
 [[feature]]
 id = "shared-upgrades"
 name = "Shared upgrades"
-description = "NHL Challenge upgrades (skates, gear, stick) apply to all teams. Winning or losing an upgrade changes it for every team. Saved this way: upgrades shared while this is on stay on all teams."
+description = "NHL Challenge progress (skate, gear and stick upgrades, games and tournaments won, unlocked championships) is shared by all teams. Anything won or lost changes it for every team. Saved this way: progress shared while this is on stays on all teams."
 group = "Gameplay"
 default_enabled = false
 

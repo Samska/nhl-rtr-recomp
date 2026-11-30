@@ -23,15 +23,6 @@ id = "new-teams"
 enabled = false
 
 [[package]]
-id = "nhl.localization.pt-br"
-version = "1.0.0"
-
-[[feature]]
-package_id = "nhl.localization.pt-br"
-id = "pt-br"
-enabled = false
-
-[[package]]
 id = "nhl.enhancement.widescreen"
 version = "1.0.0"
 

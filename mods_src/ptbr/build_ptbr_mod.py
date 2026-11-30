@@ -25,7 +25,15 @@ from discio import Disc, sha256_file  # noqa: E402
 EXE_BASE = 0x80010000 - 0x800          # SLUS_010.85 file offset -> guest address
 ROSTER_RANGES = [(0x1D6E8, 0x23520), (0x23E00, 0x24900)]
 PKG = ROOT / "mods" / "preloaded" / "packages" / "nhl.localization.pt-br" / "1.0.0"
-STRING = re.compile(rb"(?<=\x00)[ -~]{3,}(?=\x00)")
+STRING = re.compile(rb"(?<=\x00)[ -~]{2,}(?=\x00)")
+# 4-character lookup tags that spell an English word (the game's menu tables pair
+# each label with a tag such as "HELP BOXES" -> "HELP"). Translating one breaks
+# the lookup and blanks the menu row, so these offsets keep their bytes.
+SKIP = {
+    "SLUS_010.85": {0x6DB8C, 0x6DFAC, 0x6E0E8, 0x6E0F4, 0x6E1C0, 0x6E28C, 0x6EAE8,
+                    0x6ECDC, 0x6F3D4, 0x70214, 0x70278},
+    "FRONT.BIN": {0x1A0, 0x1D0, 0x82C, 0xA60, 0x29A8, 0x29C0, 0x29C8},
+}
 
 
 def key(text: bytes) -> str:
@@ -76,8 +84,10 @@ def main():
     stock_front = disc.read("FRONT.BIN")
     front = bytearray(stock_front)
     in_roster = lambda o: any(a <= o < b for a, b in ROSTER_RANGES)
-    n_exe, miss_exe, exe_changes = translate(exe, load_table("pt_exe.tsv"))
-    n_front, miss_front, front_changes = translate(front, load_table("pt_front.tsv"), in_roster)
+    n_exe, miss_exe, exe_changes = translate(exe, load_table("pt_exe.tsv"),
+                                             lambda o: o in SKIP["SLUS_010.85"])
+    n_front, miss_front, front_changes = translate(front, load_table("pt_front.tsv"),
+                                                   lambda o: in_roster(o) or o in SKIP["FRONT.BIN"])
     for off, _, new in front_changes:
         assert not any(a < off + len(new) and off < b for a, b in ROSTER_RANGES), hex(off)
 

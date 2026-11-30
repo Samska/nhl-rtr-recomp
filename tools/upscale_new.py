@@ -29,8 +29,15 @@ def main():
         print(f"No dumps in {DUMPS}. Enable Dump textures in the launcher's Mods page and play first.")
         return 1
     REPL.mkdir(parents=True, exist_ok=True)
+    # Font atlases are uploaded in partial variants; an upscaled variant can lack a
+    # glyph another string needs (seen as "PAU A" for "PAUSA"), so fonts listed in
+    # upscale_skip.txt keep the game's own pixels.
+    skip = set()
+    for skip_file in (ROOT / "tools" / "upscale_skip.txt", PACK / "upscale_skip.txt"):
+        if skip_file.exists():
+            skip |= set(skip_file.read_text().split())
     new = [p for p in DUMPS.glob("*.png")
-           if not (REPL / p.name).exists() and min(Image.open(p).size) >= 16]
+           if p.name not in skip and not (REPL / p.name).exists() and min(Image.open(p).size) >= 16]
     if not new:
         print("No new textures to upscale.")
         return 0

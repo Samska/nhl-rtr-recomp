@@ -95,8 +95,9 @@ if ($cue -ne $linked) { Copy-Item $cue $linked -Force -ErrorAction Stop }
 Step 'Recompiling the game from YOUR disc (writes generated\, takes a while)'
 Run python psxrecomp\psxrecomp_cli.py generate --config game.toml --project-root . --disc 'disc\NHL Rock the Rink.cue'
 
-Step 'Generating content mods from YOUR disc (2025-26 rosters, Portuguese menus)'
+Step 'Generating content mods from YOUR disc (rosters, new teams, Portuguese menus; all off by default)'
 Run python mods_src\roster\build_roster_mod.py 'disc\NHL Rock the Rink.cue'
+Run python mods_src\newteams\build_newteams_mod.py 'disc\NHL Rock the Rink.cue'
 Run python mods_src\ptbr\build_ptbr_mod.py 'disc\NHL Rock the Rink.cue'
 
 Step 'Building the executable (takes a while)'

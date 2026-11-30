@@ -26,17 +26,18 @@ settings are kept.
 
 ## What you get
 
-The game starts as the original (English, 4:3, 1999-2000 rosters) with better graphics.
+The game starts as the original (English, 1999-2000 rosters) with better graphics and 16:9 widescreen.
 Everything that changes content is a mod you turn on in the launcher: **F10** > **Mods**.
 
 Graphics upgrades, on by default (each one can be turned off in F10 > Display / PGXP):
 
 - 4K internal resolution, PGXP, xBR texture filtering, 16x anisotropic filtering, mipmaps
+- **Widescreen 16:9** in matches (menus stay 4:3); turn it off in F10 > Mods for 4:3
 - Accurate blending, HQ audio, smoother FMVs, rewind on **F8**
 
 Mods, off by default:
 
-- **Widescreen 16:9** in matches (menus stay 4:3) and **CD Speed** (4x faster loading).
+- **CD Speed** (4x faster loading).
 - **Rosters 2025-26** (unofficial): names, numbers and ratings of the 28 NHL teams. Winnipeg
   plays in the Atlanta slot and Utah in the Phoenix slot (old logos/uniforms stay).
   Edit `mods_src/roster/roster_2025_26.csv` and run the installer again to change them.

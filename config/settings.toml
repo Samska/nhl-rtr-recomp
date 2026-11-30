@@ -1,0 +1,31 @@
+# Player preferences for NHL Rock the Rink Recompiled (master copy).
+# The runtime reads build-release\settings.toml (beside the exe); builds never
+# overwrite it. scripts/setup.ps1 copies this file there on first setup;
+# delete build-release\settings.toml and re-run setup to restore these defaults.
+# Keys/choices: psxrecomp/recompiler/src/player_settings.h
+#
+# Defaults before this file existed (title baseline / runtime defaults):
+#   internal_resolution = "4x"   (framework default)
+#   texture_filtering   = runtime default
+#   geometry_correction = false, perspective_texturing = false (PGXP off)
+#   vsync               = on     (game.toml [video] default, RuntimeConfig video_vsync=1)
+settings_format = 2
+
+[video]
+# aspect_ratio here is ignored: PSX widescreen is mod-owned (mod nhl.enhancement.widescreen).
+# aspect_ratio = "16:9"
+internal_resolution = "4k"        # 2880x2160 for 4:3
+texture_filtering = "xbr"         # nearest | bilinear | stable | xbr
+geometry_correction = true        # PGXP vertex correction (needs PGXP build flavor)
+perspective_texturing = true      # PGXP perspective-correct textures
+pgxp_cpu_mode = true              # PGXP CPU propagation (more precise vertices)
+anisotropic_filtering = 16       # sharper textures at grazing angles (ice)
+texture_lod = "mipmap"           # less shimmer on distant textures
+pgxp_depth_buffer = true         # fixes polygon sorting
+accurate_blending = true         # correct semi-transparency
+fmv_filter = "bicubic"           # smoother intro/attract videos
+fmv_chroma_smoothing = true
+rewind = true                    # F8
+
+[audio]
+spu_hq = true                    # enhanced audio mix

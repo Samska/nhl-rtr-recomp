@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "NHL Rock the Rink",
+    "id": "SLUS-01085",
+    "boot_exe": "SLUS_010.85"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "",
+    "region": "USA",
+    "players": 2
+  },
+  "rom_identity": {
+    "cue_name": "NHL Rock the Rink.cue",
+    "bin_name": "NHL Rock the Rink.bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 517174224,
+      "md5": "7716e2703cae647b647b560f77f2860e",
+      "sha1": "075e745790b520ae12a810878b6dc899a9c9fa0c",
+      "crc32": "7a099b4d"
+    },
+    "disc_fp": "663a700a1ef65c0643e9f8ae52df5bbab6362a89cb55e6759cb735b11fc4a3b1"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x80056D0C",
+    "text_size": "0x00080000",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 1382,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

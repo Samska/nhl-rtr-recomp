@@ -1,0 +1,25 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SLUS-01085",
+  "disc_hashes": {
+    "sha256": "281b5a9da72fb5cb0c1be504cfe2ae0b1802dba748281dae1e176e7516a00760"
+  },
+  "static_output": "generated/overlays_static.c",
+  "images": [
+    {
+      "name": "front_end",
+      "method": "fixed_address_files",
+      "files": ["FRONT.BIN"],
+      "load_addr": "0x800A0290",
+      "allow_missing": true
+    },
+    {
+      "name": "in_game",
+      "method": "fixed_address_files",
+      "files": ["INGAME.BIN"],
+      "load_addr": "0x800A0290",
+      "allow_missing": true
+    }
+  ],
+  "expected_records": 2
+}

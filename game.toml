@@ -1,0 +1,60 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "NHL Rock the Rink"
+id = "SLUS-01085"
+players = 2
+exe = "disc/SLUS_010.85"
+disc = "disc/NHL Rock the Rink.cue"   # scripts/setup.ps1 links your dump here
+load_address = "0x80010000"
+entry_pc = "0x80056D0C"
+text_size = "0x00080000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "NHL Rock the Rink.bin"
+cue_name = "NHL Rock the Rink.cue"
+boot_exe = "SLUS_010.85"
+known_sizes = [517174224]
+known_md5 = [
+  "7716e2703cae647b647b560f77f2860e",
+]
+known_sha1 = [
+  "075e745790b520ae12a810878b6dc899a9c9fa0c",
+]
+known_crc32 = [
+  "7a099b4d",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "NHL Rock the Rink Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "663a700a1ef65c0643e9f8ae52df5bbab6362a89cb55e6759cb735b11fc4a3b1"
+
+# 16:9 test (view selected by mod nhl.enhancement.widescreen). Without a
+# game-mode signal every frame is classified 2D and presented 4:3; NHL is a
+# GTE-3D game, so recent GTE world projection marks gameplay frames.
+[widescreen]
+gte_game_mode = true

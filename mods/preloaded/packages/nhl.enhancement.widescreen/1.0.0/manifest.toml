@@ -1,0 +1,23 @@
+format_version = 6
+id = "nhl.enhancement.widescreen"
+version = "1.0.0"
+name = "Widescreen 16:9 (test)"
+author = "local"
+description = "Selects a 16:9 view. Experimental: game culling is still 4:3, so objects can vanish near the side edges."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-01085"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen 16:9"
+description = "Experimental 16:9 view. Disable to return to 4:3."
+group = "Visual"
+channel = "experimental"
+default_enabled = true
+
+[[plugin]]
+feature = "widescreen"
+id = "nhl.widescreen"

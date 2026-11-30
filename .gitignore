@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# LEGAL: this repository must never contain copyrighted game data.
+# Everything derived from the disc is generated locally by scripts/setup.ps1.
+# ---------------------------------------------------------------------------
+
+# Recompiled game C and overlay shards (derived from the game's code)
+/generated/
+
+# Disc dumps, extracted files, BIOS, memory cards
+/disc/
+/bios/
+/isos/
+/prepared_disc/
+*.bin
+*.BIN
+*.cue
+*.iso
+*.img
+*.sub
+*.ccd
+*.chd
+*.pbp
+*.mcd
+*.mcr
+*.car
+SLUS_*
+
+# AOT work: only the declarative profile (facts, no game bytes) is tracked
+/aot/*
+!/aot/overlays.json
+
+# Captures, rips, dumps, HD texture packs, translated text
+/analysis/
+/captures/
+/textures/
+/dump/
+*.psxrpl
+
+# Build outputs and caches
+/build/
+/build-*/
+/out/
+/.cache/
+/release-stage/
+/dist/
+*.zip
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+
+# Runtime artifacts and local config
+/saves/
+/settings.toml
+psx_crash.txt
+psx_last_run_report.json
+psx_screenshot.bmp
+psx_freeze_*.json
+starvation_dump.jsonl
+/screens/
+*.log
+
+# Editor / OS
+.vs/
+.vscode/
+*.user
+.DS_Store
+__pycache__/

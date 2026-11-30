@@ -46,9 +46,10 @@ Graphics upgrades, on by default (each one can be turned off in the launcher's S
 Mods, off by default:
 
 - **CD Speed** (4x faster loading).
-- **Shared upgrades**: NHL Challenge skate, gear and stick upgrades count for every team, so
-  switching teams keeps them (winning or losing one changes it for all teams). Upgrades shared
-  while it is on stay on every team in your save.
+- **Shared upgrades**: NHL Challenge progress (skate, gear and stick upgrades, games and
+  tournaments won, unlocked championships) counts for every team, so switching teams keeps it.
+  Anything won or lost changes it for all teams, and progress shared while it is on stays on
+  every team in your save.
 - **HD Texture Packs**: see below.
 
 Controller vibration: on the launcher's main page set player 1's input to your controller and the

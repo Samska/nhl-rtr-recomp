@@ -116,10 +116,10 @@ $discArg = Join-Path $root 'disc\NHL Rock the Rink.cue'
 if (-not $NoShortcut) {
     $lnk = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'NHL Rock the Rink (Recomp).lnk'))
     $lnk.TargetPath = $exe
-    $lnk.Arguments = "--game game.toml --disc `"$discArg`" --no-launcher"
+    $lnk.Arguments = "--game game.toml --disc `"$discArg`""
     $lnk.WorkingDirectory = Split-Path -Parent $exe
     $lnk.Save()
 }
 Step 'Done!'
 if (-not $NoShortcut) { Write-Host 'Desktop shortcut created.' }
-Write-Host "To play, run:`n  & `"$exe`" --game game.toml --disc `"$discArg`" --no-launcher  (from build-release\)"
+Write-Host "To play, run:`n  & `"$exe`" --game game.toml --disc `"$discArg`"  (from build-release\)"

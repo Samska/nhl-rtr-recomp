@@ -3,7 +3,7 @@
 #
 # NHL Rock the Rink defaults (2026-11-30): graphics upgrades ON, content mods OFF
 # (turn mods on in the launcher's Mods page). Every value below can be changed in the
-# launcher (F10 > System > Return to launcher: Settings > Display / PGXP, player setup). Original-hardware values in brackets.
+# launcher that opens before the game (Settings > Display / PGXP, player setup). Original-hardware values in brackets.
 #   internal_resolution 4k [native]   texture_filtering xbr [nearest]
 #   geometry/perspective/pgxp_cpu/pgxp_depth true [false]
 #   fullscreen 1 = borderless [0 windowed, 2 exclusive]; Alt+Enter toggles

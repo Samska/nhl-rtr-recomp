@@ -29,10 +29,11 @@ settings are kept.
 The game starts as the original (English, 1999-2000 rosters) with better graphics, 16:9 widescreen
 and borderless fullscreen (**Alt+Enter** switches to a window).
 
-**Settings and mods**: press **F10** in game for the quick menu (fullscreen, renderer, VSync, volume,
-controller port). The full launcher, with the **Settings** (General / Display / PGXP) and **Mods** pages
-and the controller setup, is in F10 > **System** > **Return to launcher** (press it twice); press
-**Play** there to go back to the game. Everything that changes content is a mod, off by default.
+**Settings and mods**: the shortcut opens the launcher first. Set things up there, then press
+**PLAY**: the **Settings** button (General / Display / PGXP / Hotkeys), the **Mods** button and the
+player 1 controller setup. Everything that changes content is a mod, off by default. In game,
+**F10** opens a quick menu (fullscreen, renderer, VSync, volume); **F10** > **System** >
+**Return to launcher** (press twice) goes back to the launcher.
 
 Graphics upgrades, on by default (each one can be turned off in the launcher's Settings > Display / PGXP):
 
@@ -71,7 +72,8 @@ rumble itself; turn VIBRATION off in the game's Options to stop it.
 - **Manual setup**: `git clone --recursive https://github.com/Samska/nhl-rtr-recomp.git`, then
   `powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -Disc "C:\path\game.cue"`.
 - **Without the shortcut**: from `build-release\` run
-  `.\NHL_Rock_the_Rink_Recompiled.exe --game game.toml --disc "..\disc\NHL Rock the Rink.cue" --no-launcher`.
+  `.\NHL_Rock_the_Rink_Recompiled.exe --game game.toml --disc "..\disc\NHL Rock the Rink.cue"`
+  (add `--no-launcher` to skip the launcher).
 - No BIOS is needed (PSXRecomp bundles the MIT OpenBIOS). Uses about 6 GB of disk;
   the toolchain is cached in `%USERPROFILE%\.local\share\retcomm`.
 - What the build does: fetches the `psxrecomp` and `recomp-ui` submodules, applies

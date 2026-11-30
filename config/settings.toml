@@ -1,8 +1,8 @@
 # psxrecomp user settings - written by the launcher. Safe to hand-edit.
 # Overrides the bundled game.toml; the command line overrides this file.
 #
-# NHL Rock the Rink defaults (2026-11-30): graphics upgrades ON, content mods OFF
-# (turn mods on in the launcher's Mods page). Every value below can be changed in the
+# NHL Rock the Rink defaults (2026-11-30): original game content, graphics upgrades ON
+# (mods are in the launcher's Mods page). Every value below can be changed in the
 # launcher that opens before the game (Settings > Display / PGXP, player setup). Original-hardware values in brackets.
 #   internal_resolution 4k [native]   texture_filtering xbr [nearest]
 #   geometry/perspective/pgxp_cpu/pgxp_depth/pgxp_culling true [false]

@@ -1,26 +1,7 @@
 format_version = 2
 
-# Content mods are off by default, so the game starts as the original
-# (widescreen is on: it only changes the view).
-# Turn them on in the launcher's Mods page (the launcher opens before the game).
-
-[[package]]
-id = "nhl.content.roster-2025-26"
-version = "1.0.0"
-
-[[feature]]
-package_id = "nhl.content.roster-2025-26"
-id = "roster"
-enabled = false
-
-[[package]]
-id = "nhl.content.new-teams"
-version = "1.0.0"
-
-[[feature]]
-package_id = "nhl.content.new-teams"
-id = "new-teams"
-enabled = false
+# Widescreen and blurred side bars are on; CD Speed and HD textures are off.
+# Change them in the launcher's Mods page (the launcher opens before the game).
 
 [[package]]
 id = "nhl.enhancement.widescreen"

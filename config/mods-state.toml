@@ -1,6 +1,7 @@
 format_version = 2
 
-# Content mods are off by default, so the game starts as the original.
+# Content mods are off by default, so the game starts as the original
+# (widescreen is on: it only changes the view).
 # Turn them on in the launcher (F10) > Mods.
 
 [[package]]
@@ -37,7 +38,7 @@ version = "1.0.0"
 [[feature]]
 package_id = "nhl.enhancement.widescreen"
 id = "widescreen"
-enabled = false
+enabled = true
 
 [[package]]
 id = "psx.enhancement.cd-speed"

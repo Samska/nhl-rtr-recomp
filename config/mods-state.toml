@@ -2,7 +2,7 @@ format_version = 2
 
 # Content mods are off by default, so the game starts as the original
 # (widescreen is on: it only changes the view).
-# Turn them on in the launcher (F10) > Mods.
+# Turn them on in the launcher's Mods page (F10 > System > Return to launcher).
 
 [[package]]
 id = "nhl.content.roster-2025-26"
@@ -51,3 +51,12 @@ enabled = false
 
 [feature.values]
 multiplier = 4
+
+[[package]]
+id = "nhl.enhancement.blur-sides"
+version = "1.0.0"
+
+[[feature]]
+package_id = "nhl.enhancement.blur-sides"
+id = "blur-sides"
+enabled = true

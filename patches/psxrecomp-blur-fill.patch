@@ -1,0 +1,145 @@
+diff --git a/runtime/include/gpu_gl_renderer.h b/runtime/include/gpu_gl_renderer.h
+index c109756b..aa9cba69 100644
+--- a/runtime/include/gpu_gl_renderer.h
++++ b/runtime/include/gpu_gl_renderer.h
+@@ -201,6 +201,7 @@ void gl_renderer_present(const uint32_t *pixels, int src_w, int src_h, int linea
+  * caller owns them and may free them on return. Passing NULL clears it.
+  * Returns 0 only if a texture could not be created. */
+ int  gl_renderer_set_bezel(const void *rgba, int w, int h);
++void gl_renderer_set_blur_fill(int on);
+ int  gl_renderer_has_bezel(void);
+ /* Post-process anti-aliasing of the composed game image ([video]
+  * antialiasing_mode, PSX_AA_MODE). Off by default; OSD and bezel are not
+diff --git a/runtime/src/gpu_gl_renderer.c b/runtime/src/gpu_gl_renderer.c
+index ac8635cf..cc1bf7c9 100644
+--- a/runtime/src/gpu_gl_renderer.c
++++ b/runtime/src/gpu_gl_renderer.c
+@@ -1427,6 +1427,111 @@ int gl_renderer_coh_get(uint64_t seq, GlCohEvent *out) {
+     return 1;
+ }
+ 
++/* ---- pillarbox blur fill (mod-enabled, gl_renderer_set_blur_fill) ---------
++ * Fills the bars around a 4:3 image in a wider window with a blurred, darkened
++ * copy of that image, like a TV "blur sides" mode. The composed image in the
++ * default framebuffer is box-downsampled by a chain of 2:1 linear blits, and
++ * the smallest level is drawn zoomed to cover the window, scissored to the
++ * bars only. A frame that fills the window (native widescreen) is untouched;
++ * bezel artwork, when loaded, wins. */
++#define BLUR_FILL_LEVELS 8
++static int    s_blur_fill = 0;
++static int    s_blur_n = 0;
++static GLuint s_blur_fbo[BLUR_FILL_LEVELS], s_blur_tex[BLUR_FILL_LEVELS];
++static int    s_blur_w[BLUR_FILL_LEVELS], s_blur_h[BLUR_FILL_LEVELS];
++
++void gl_renderer_set_blur_fill(int on) { s_blur_fill = on ? 1 : 0; }
++
++static void blur_fill_release(void) {
++    if (s_blur_n) {
++        p_glDeleteFramebuffers(s_blur_n, s_blur_fbo);
++        glDeleteTextures(s_blur_n, s_blur_tex);
++    }
++    s_blur_n = 0;
++}
++
++static int blur_fill_ensure(int w, int h) {
++    int ws[BLUR_FILL_LEVELS], hs[BLUR_FILL_LEVELS], n = 0, same;
++    while (n < BLUR_FILL_LEVELS && w > 32 && h > 2) {
++        w /= 2; h /= 2;
++        ws[n] = w; hs[n] = h; n++;
++    }
++    if (n == 0) return 0;
++    same = (n == s_blur_n);
++    for (int i = 0; same && i < n; ++i)
++        same = (ws[i] == s_blur_w[i] && hs[i] == s_blur_h[i]);
++    if (same) return 1;
++    blur_fill_release();
++    glGenTextures(n, s_blur_tex);
++    p_glGenFramebuffers(n, s_blur_fbo);
++    for (int i = 0; i < n; ++i) {
++        p_glActiveTexture(PSXGL_TEXTURE0);
++        glBindTexture(GL_TEXTURE_2D, s_blur_tex[i]);
++        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
++        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
++        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
++        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
++        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, ws[i], hs[i], 0, GL_RGBA,
++                     GL_UNSIGNED_BYTE, NULL);
++        p_glBindFramebuffer(PSXGL_FRAMEBUFFER, s_blur_fbo[i]);
++        p_glFramebufferTexture2D(PSXGL_FRAMEBUFFER, PSXGL_COLOR_ATTACHMENT0,
++                                 GL_TEXTURE_2D, s_blur_tex[i], 0);
++        s_blur_w[i] = ws[i]; s_blur_h[i] = hs[i];
++    }
++    p_glBindFramebuffer(PSXGL_FRAMEBUFFER, 0);
++    s_blur_n = n;
++    return 1;
++}
++
++static void blur_fill_present(int ww, int wh, int lx, int ly, int lw, int lh) {
++    if (!s_blur_fill || gl_renderer_has_bezel() || !p_glBlitFramebuffer ||
++        !p_glBlendColor || ww <= 0 || wh <= 0 || lw <= 0 || lh <= 0)
++        return;
++    if (lx <= 0 && ly <= 0 && lw >= ww && lh >= wh) return;
++    if (!blur_fill_ensure(lw, lh)) return;
++    glDisable(GL_SCISSOR_TEST);
++    p_glBindFramebuffer(PSXGL_READ_FRAMEBUFFER, 0);
++    p_glBindFramebuffer(PSXGL_DRAW_FRAMEBUFFER, s_blur_fbo[0]);
++    p_glBlitFramebuffer(lx, ly, lx + lw, ly + lh, 0, 0, s_blur_w[0], s_blur_h[0],
++                        GL_COLOR_BUFFER_BIT, GL_LINEAR);
++    for (int i = 1; i < s_blur_n; ++i) {
++        p_glBindFramebuffer(PSXGL_READ_FRAMEBUFFER, s_blur_fbo[i - 1]);
++        p_glBindFramebuffer(PSXGL_DRAW_FRAMEBUFFER, s_blur_fbo[i]);
++        p_glBlitFramebuffer(0, 0, s_blur_w[i - 1], s_blur_h[i - 1],
++                            0, 0, s_blur_w[i], s_blur_h[i],
++                            GL_COLOR_BUFFER_BIT, GL_LINEAR);
++    }
++    {
++        const int k = s_blur_n - 1;
++        const int tw = s_blur_w[k], th = s_blur_h[k];
++        /* Zoom to cover the window, keeping the image's aspect. */
++        int cw = ww, ch = (int)((int64_t)ww * lh / lw);
++        if (ch < wh) { ch = wh; cw = (int)((int64_t)wh * lw / lh); }
++        const int cx = (ww - cw) / 2, cy = (wh - ch) / 2;
++        const int band[4][4] = {
++            { 0, 0, lx, wh }, { lx + lw, 0, ww - (lx + lw), wh },
++            { 0, 0, ww, ly }, { 0, ly + lh, ww, wh - (ly + lh) },
++        };
++        glEnable(GL_BLEND);
++        p_glBlendColor(0.35f, 0.35f, 0.35f, 1.0f);   /* darken: dst = src * 0.35 */
++        glBlendFunc(GL_CONSTANT_COLOR, GL_ZERO);
++        glEnable(GL_SCISSOR_TEST);
++        for (int b = 0; b < 4; ++b) {
++            if (band[b][2] <= 0 || band[b][3] <= 0) continue;
++            glScissor(band[b][0], band[b][1], band[b][2], band[b][3]);
++            /* v_flip=0: the source is the screen-oriented drawable. */
++            present_target_quad(s_blur_tex[k], (float)tw, (float)th, 0, 0, tw, th,
++                                1, cx, cy, cw, ch, 0, 0, 1);
++        }
++        glDisable(GL_SCISSOR_TEST);
++        glDisable(GL_BLEND);
++        glBlendFunc(GL_ONE, GL_ZERO);
++        p_glBlendColor(0.0f, 0.0f, 0.0f, 0.0f);
++    }
++    p_glBindFramebuffer(PSXGL_FRAMEBUFFER, 0);
++    glViewport(0, 0, ww, wh);
++}
++
+ /* ---- present ring (always-on, debug server "present_ring") --------------- */
+ /* Records every SwapWindow (vram/wide/cpu/blank/interpolated) and its
+  * source + letterbox rects. PSX_GL_PRESENT_PROBE=1 additionally drains
+@@ -1451,6 +1556,8 @@ static void pres_record(int path, int dx, int dy, int w, int h,
+      * post-effect chains (bloom, [video] post_shader, AA; gl_postfx.inc). */
+     if ((path == GL_PRES_VRAM || path == GL_PRES_WIDE || path == GL_PRES_INTERP || path==GL_PRES_GEOMETRY) && postfx_active())
+         postfx_present(path != GL_PRES_INTERP, 1, lx, ly, lw, lh);
++    if (path != GL_PRES_STEREO && path != GL_PRES_BLANK)
++        blur_fill_present(drawable_w, drawable_h, lx, ly, lw, lh);
+     /* Local split remains a paired canvas through shared/fallback frames. */
+     if (path != GL_PRES_STEREO)
+         local_pair_present_shared(&lx, &ly, &lw, &lh);
+@@ -6757,6 +6864,7 @@ void gl_renderer_shutdown(void) {
+          * rematch creates a new context and loads its own artwork (or none),
+          * and present_bezel() must not bind this name in that context. */
+         gl_renderer_set_bezel(NULL, 0, 0);
++        blur_fill_release();
+     }
+     memset(s_bank_tex, 0, sizeof s_bank_tex);
+     s_selected_bank_tex = s_tb_bank_tex = 0;

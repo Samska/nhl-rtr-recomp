@@ -1,0 +1,22 @@
+format_version = 6
+id = "nhl.enhancement.blur-sides"
+version = "1.0.0"
+name = "Blurred side bars"
+author = "local"
+description = "Fills the black bars beside 4:3 screens (menus, videos) with a blurred, darkened copy of the picture. OpenGL renderer only."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-01085"
+
+[[feature]]
+id = "blur-sides"
+name = "Blurred side bars"
+description = "Blurred picture instead of black bars beside menus and videos. Disable for black bars."
+group = "Visual"
+default_enabled = true
+
+[[plugin]]
+feature = "blur-sides"
+id = "nhl.blur-sides"

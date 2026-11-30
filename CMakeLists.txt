@@ -36,6 +36,13 @@ endif()
 
 psxrecomp_add_game_runtime(psx-runtime
     PRELOADED_MODS_DIR "${PSX_PRELOADED_MODS}"
+    # Framework builtins this title does not offer (not useful for NHL; the blurred
+    # side bars mod replaces the bezel).
+    EXCLUDE_BUILTIN_MODS
+        psx.enhancement.8mb-ram
+        psx.enhancement.fast-loading
+        psx.integration.debug-server
+        psx.presentation.bezel
     # Trusted plugin for mods/preloaded/packages/nhl.enhancement.widescreen.
     EXTRAS_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/nhl_widescreen.c"
     # PGXP hook flavor: settings.toml geometry_correction/perspective_texturing need it.

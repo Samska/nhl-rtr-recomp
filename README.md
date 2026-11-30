@@ -87,7 +87,8 @@ rumble itself; turn VIBRATION off in the game's Options to stop it.
   [Real-ESRGAN ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0)
   Windows build and extract it to `tools_ext\realesrgan\`. In the launcher's Mods page enable
   **HD Texture Packs** with **Dump textures** and **Load replacements**, play, close the game and
-  run `upscale_new.bat`: it upscales the new dumps 4x into the pack. No textures are distributed here.
+  run `upscale_new.bat`: it upscales the new dumps 4x into the pack. Turn **Dump textures** off again afterwards: capturing
+  costs frame time (stutter). No textures are distributed here.
 
 </details>
 

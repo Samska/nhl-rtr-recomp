@@ -97,4 +97,5 @@ if (-not $NoShortcut) {
     $lnk.Save()
 }
 Step 'Pronto!'
-Write-Host "Atalho criado na Area de Trabalho. Ou rode:`n  & `"$exe`" --game game.toml --disc `"$discArg`" --no-launcher  (a partir de build-release\)"
+if (-not $NoShortcut) { Write-Host 'Atalho criado na Area de Trabalho.' }
+Write-Host "Para jogar, rode:`n  & `"$exe`" --game game.toml --disc `"$discArg`" --no-launcher  (a partir de build-release\)"

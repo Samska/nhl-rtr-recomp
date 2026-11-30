@@ -41,6 +41,7 @@ SLUS_*
 /build-*/
 /out/
 /.cache/
+/toolchain/
 /release-stage/
 /dist/
 *.zip

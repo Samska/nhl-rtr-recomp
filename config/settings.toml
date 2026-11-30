@@ -5,7 +5,8 @@
 # (turn mods on in the launcher's Mods page). Every value below can be changed in the
 # launcher that opens before the game (Settings > Display / PGXP, player setup). Original-hardware values in brackets.
 #   internal_resolution 4k [native]   texture_filtering xbr [nearest]
-#   geometry/perspective/pgxp_cpu/pgxp_depth true [false]
+#   geometry/perspective/pgxp_cpu/pgxp_depth/pgxp_culling true [false]
+#   (pgxp_culling keeps thin parts such as skate blades visible in 16:9)
 #   fullscreen 1 = borderless [0 windowed, 2 exclusive]; Alt+Enter toggles
 #   anisotropic_filtering 16 [1]   texture_lod mipmap [off]   accurate_blending true [false]
 #   audio spu_hq true [false]
@@ -28,6 +29,7 @@ texture_filtering = "xbr"
 geometry_correction = true
 perspective_texturing = true
 pgxp_cpu_mode = true
+pgxp_culling = true
 anisotropic_filtering = 16
 texture_lod = "mipmap"
 pgxp_depth_buffer = true

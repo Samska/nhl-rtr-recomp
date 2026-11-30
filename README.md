@@ -31,6 +31,13 @@ settings are kept.
 - Accurate blending, HQ audio, smoother FMVs, rewind on **F8**
 - **F10** opens the launcher menu (controls, mods). Settings live in
   `build-release\settings.toml`.
+- 2025-26 NHL rosters (unofficial): names, numbers and ratings. Winnipeg plays in the
+  Atlanta slot and Utah in the Phoenix slot (old logos/uniforms stay). Columbus, Minnesota,
+  Vegas and Seattle stars fill the NORTH AMERICA / WORLD / NHL ELITE teams.
+  Edit `mods_src/roster/roster_2025_26.csv` and run the installer again to change them.
+- Menus in Brazilian Portuguese (no accents: the game font has none; some words are
+  abbreviated to fit). Turn off **Portugues (Brasil)** in the launcher's Mods page for English.
+- Both are mods built from your disc at install time; the disc itself is never modified.
 
 <details>
 <summary>Troubleshooting and technical details</summary>
@@ -49,8 +56,14 @@ settings are kept.
   `patches/`, verifies the disc, recompiles the game EXE and the FRONT.BIN / INGAME.BIN
   overlays to C in `generated/` (never committed; overlays declared in `aot/overlays.json`),
   builds `build-release\NHL_Rock_the_Rink_Recompiled.exe` and copies the defaults from `config/`.
-- Updated rosters, HD textures and translations are derived from game data and are
-  not distributed here.
+- **Content mods**: `mods_src/roster` and `mods_src/ptbr` read FRONT.BIN and SLUS_010.85 from
+  your disc and write the mod packages (gitignored). The translation tables store only the
+  Portuguese text, keyed by a hash of each original string.
+- **HD textures (optional)**: download the official
+  [Real-ESRGAN ncnn-vulkan](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0)
+  Windows build and extract it to `tools_ext\realesrgan\`. In the launcher's Mods page enable
+  **HD Texture Packs** with **Dump textures** and **Load replacements**, play, close the game and
+  run `upscale_new.bat`: it upscales the new dumps 4x into the pack. No textures are distributed here.
 
 </details>
 

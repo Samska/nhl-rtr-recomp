@@ -8,7 +8,8 @@
   3. Verifies your disc against the known SLUS-01085 hashes.
   4. Recompiles the game EXE and the FRONT.BIN / INGAME.BIN overlays to C,
      locally, from your disc. Nothing from the game is downloaded.
-  5. Builds build-release\NHL_Rock_the_Rink_Recompiled.exe and installs the
+  5. Generates the roster (2025-26) and Portuguese menu mods from your disc.
+  6. Builds build-release\NHL_Rock_the_Rink_Recompiled.exe and installs the
      default settings (4K, PGXP, xBR, widescreen, CD x4) on first setup.
 
   Without -Disc it reuses the disc from a previous run, or opens a file picker.
@@ -93,6 +94,10 @@ if ($cue -ne $linked) { Copy-Item $cue $linked -Force -ErrorAction Stop }
 
 Step 'Recompiling the game from YOUR disc (writes generated\, takes a while)'
 Run python psxrecomp\psxrecomp_cli.py generate --config game.toml --project-root . --disc 'disc\NHL Rock the Rink.cue'
+
+Step 'Generating content mods from YOUR disc (2025-26 rosters, Portuguese menus)'
+Run python mods_src\roster\build_roster_mod.py 'disc\NHL Rock the Rink.cue'
+Run python mods_src\ptbr\build_ptbr_mod.py 'disc\NHL Rock the Rink.cue'
 
 Step 'Building the executable (takes a while)'
 Run python psxrecomp\psxrecomp_cli.py rebuild --config game.toml --project-root . --build-dir build-release --no-pgo `

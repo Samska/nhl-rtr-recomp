@@ -1,0 +1,218 @@
+team_slot,team_label,first,last,jersey,role,overall
+ANAHEIM,Anaheim Ducks,LEO,CARLSSON,91,playmaker,86
+ANAHEIM,Anaheim Ducks,MASON,MCTAVISH,23,power,83
+ANAHEIM,Anaheim Ducks,CUTTER,GAUTHIER,61,sniper,84
+ANAHEIM,Anaheim Ducks,TROY,TERRY,19,playmaker,82
+ANAHEIM,Anaheim Ducks,JACKSON,LACOMBE,2,offd,82
+ANAHEIM,Anaheim Ducks,CHRIS,KREIDER,20,power,81
+ANAHEIM,Anaheim Ducks,LUKAS,DOSTAL,1,goalie,84
+ATLANTA,Winnipeg Jets,KYLE,CONNOR,81,sniper,91
+ATLANTA,Winnipeg Jets,MARK,SCHEIFELE,55,playmaker,89
+ATLANTA,Winnipeg Jets,GABRIEL,VILARDI,13,power,84
+ATLANTA,Winnipeg Jets,JOSH,MORRISSEY,44,offd,87
+ATLANTA,Winnipeg Jets,ADAM,LOWRY,17,power,80
+ATLANTA,Winnipeg Jets,NEAL,PIONK,4,defd,81
+ATLANTA,Winnipeg Jets,CONNOR,HELLEBUYCK,37,goalie,96
+BOSTON,Boston Bruins,DAVID,PASTRNAK,88,sniper,94
+BOSTON,Boston Bruins,CHARLIE,MCAVOY,73,defd,88
+BOSTON,Boston Bruins,ELIAS,LINDHOLM,28,playmaker,82
+BOSTON,Boston Bruins,PAVEL,ZACHA,18,playmaker,81
+BOSTON,Boston Bruins,MORGAN,GEEKIE,39,sniper,83
+BOSTON,Boston Bruins,NIKITA,ZADOROV,91,enforcer,80
+BOSTON,Boston Bruins,JEREMY,SWAYMAN,1,goalie,87
+BUFFALO,Buffalo Sabres,TAGE,THOMPSON,72,sniper,90
+BUFFALO,Buffalo Sabres,RASMUS,DAHLIN,26,offd,90
+BUFFALO,Buffalo Sabres,ALEX,TUCH,89,power,86
+BUFFALO,Buffalo Sabres,OWEN,POWER,25,offd,83
+BUFFALO,Buffalo Sabres,JACK,QUINN,22,sniper,80
+BUFFALO,Buffalo Sabres,JOSH,DOAN,91,power,79
+BUFFALO,Buffalo Sabres,UKKO-PEKKA,LUUKKONEN,1,goalie,84
+CALGARY,Calgary Flames,NAZEM,KADRI,91,playmaker,86
+CALGARY,Calgary Flames,JONATHAN,HUBERDEAU,10,playmaker,82
+CALGARY,Calgary Flames,MACKENZIE,WEEGAR,52,defd,85
+CALGARY,Calgary Flames,RASMUS,ANDERSSON,4,offd,84
+CALGARY,Calgary Flames,BLAKE,COLEMAN,20,power,81
+CALGARY,Calgary Flames,MATT,CORONATO,27,sniper,81
+CALGARY,Calgary Flames,DUSTIN,WOLF,32,goalie,88
+CAROLINA,Carolina Hurricanes,SEBASTIAN,AHO,20,playmaker,90
+CAROLINA,Carolina Hurricanes,ANDREI,SVECHNIKOV,37,power,86
+CAROLINA,Carolina Hurricanes,SETH,JARVIS,24,sniper,86
+CAROLINA,Carolina Hurricanes,NIKOLAJ,EHLERS,27,sniper,85
+CAROLINA,Carolina Hurricanes,JACCOB,SLAVIN,74,defd,88
+CAROLINA,Carolina Hurricanes,K'ANDRE,MILLER,19,defd,82
+CAROLINA,Carolina Hurricanes,FREDERIK,ANDERSEN,31,goalie,86
+CHICAGO,Chicago Blackhawks,CONNOR,BEDARD,98,sniper,90
+CHICAGO,Chicago Blackhawks,FRANK,NAZAR,91,playmaker,82
+CHICAGO,Chicago Blackhawks,TYLER,BERTUZZI,59,power,81
+CHICAGO,Chicago Blackhawks,TEUVO,TERAVAINEN,86,playmaker,80
+CHICAGO,Chicago Blackhawks,ALEX,VLASIC,72,defd,83
+CHICAGO,Chicago Blackhawks,CONNOR,MURPHY,5,defd,78
+CHICAGO,Chicago Blackhawks,SPENCER,KNIGHT,30,goalie,84
+COLORADO,Colorado Avalanche,NATHAN,MACKINNON,29,playmaker,98
+COLORADO,Colorado Avalanche,CALE,MAKAR,8,offd,98
+COLORADO,Colorado Avalanche,MARTIN,NECAS,88,sniper,89
+COLORADO,Colorado Avalanche,GABRIEL,LANDESKOG,92,power,85
+COLORADO,Colorado Avalanche,BROCK,NELSON,11,sniper,84
+COLORADO,Colorado Avalanche,DEVON,TOEWS,7,defd,86
+COLORADO,Colorado Avalanche,MACKENZIE,BLACKWOOD,39,goalie,88
+DALLAS,Dallas Stars,JASON,ROBERTSON,21,sniper,90
+DALLAS,Dallas Stars,MIKKO,RANTANEN,96,power,93
+DALLAS,Dallas Stars,ROOPE,HINTZ,24,playmaker,86
+DALLAS,Dallas Stars,WYATT,JOHNSTON,53,sniper,87
+DALLAS,Dallas Stars,MIRO,HEISKANEN,4,offd,91
+DALLAS,Dallas Stars,THOMAS,HARLEY,55,offd,86
+DALLAS,Dallas Stars,JAKE,OETTINGER,29,goalie,90
+DETROIT,Detroit Red Wings,DYLAN,LARKIN,71,playmaker,88
+DETROIT,Detroit Red Wings,LUCAS,RAYMOND,23,playmaker,88
+DETROIT,Detroit Red Wings,ALEX,DEBRINCAT,93,sniper,86
+DETROIT,Detroit Red Wings,PATRICK,KANE,88,playmaker,84
+DETROIT,Detroit Red Wings,MORITZ,SEIDER,53,defd,87
+DETROIT,Detroit Red Wings,SIMON,EDVINSSON,3,defd,80
+DETROIT,Detroit Red Wings,JOHN,GIBSON,36,goalie,85
+EDMONTON,Edmonton Oilers,CONNOR,MCDAVID,97,playmaker,99
+EDMONTON,Edmonton Oilers,LEON,DRAISAITL,29,sniper,97
+EDMONTON,Edmonton Oilers,ZACH,HYMAN,18,power,85
+EDMONTON,Edmonton Oilers,RYAN,NUGENT-HOPKINS,93,playmaker,83
+EDMONTON,Edmonton Oilers,EVAN,BOUCHARD,2,offd,88
+EDMONTON,Edmonton Oilers,MATTIAS,EKHOLM,14,defd,83
+EDMONTON,Edmonton Oilers,STUART,SKINNER,74,goalie,82
+FLORIDA,Florida Panthers,ALEKSANDER,BARKOV,16,playmaker,93
+FLORIDA,Florida Panthers,MATTHEW,TKACHUK,19,power,93
+FLORIDA,Florida Panthers,SAM,REINHART,13,sniper,92
+FLORIDA,Florida Panthers,CARTER,VERHAEGHE,23,sniper,84
+FLORIDA,Florida Panthers,BRAD,MARCHAND,63,power,84
+FLORIDA,Florida Panthers,AARON,EKBLAD,5,defd,84
+FLORIDA,Florida Panthers,SERGEI,BOBROVSKY,72,goalie,89
+LOS ANGELES,Los Angeles Kings,ANZE,KOPITAR,11,playmaker,87
+LOS ANGELES,Los Angeles Kings,ADRIAN,KEMPE,9,sniper,87
+LOS ANGELES,Los Angeles Kings,KEVIN,FIALA,22,sniper,84
+LOS ANGELES,Los Angeles Kings,QUINTON,BYFIELD,55,power,83
+LOS ANGELES,Los Angeles Kings,DREW,DOUGHTY,8,defd,84
+LOS ANGELES,Los Angeles Kings,BRANDT,CLARKE,92,offd,80
+LOS ANGELES,Los Angeles Kings,DARCY,KUEMPER,35,goalie,87
+MONTREAL,Montreal Canadiens,NICK,SUZUKI,14,playmaker,89
+MONTREAL,Montreal Canadiens,COLE,CAUFIELD,22,sniper,89
+MONTREAL,Montreal Canadiens,JURAJ,SLAFKOVSKY,20,power,84
+MONTREAL,Montreal Canadiens,IVAN,DEMIDOV,93,playmaker,84
+MONTREAL,Montreal Canadiens,LANE,HUTSON,48,offd,89
+MONTREAL,Montreal Canadiens,NOAH,DOBSON,8,offd,83
+MONTREAL,Montreal Canadiens,SAM,MONTEMBEAULT,35,goalie,84
+NASHVILLE,Nashville Predators,FILIP,FORSBERG,9,sniper,88
+NASHVILLE,Nashville Predators,STEVEN,STAMKOS,91,sniper,84
+NASHVILLE,Nashville Predators,JONATHAN,MARCHESSAULT,81,sniper,82
+NASHVILLE,Nashville Predators,RYAN,O'REILLY,90,playmaker,83
+NASHVILLE,Nashville Predators,ROMAN,JOSI,59,offd,89
+NASHVILLE,Nashville Predators,BRADY,SKJEI,76,defd,80
+NASHVILLE,Nashville Predators,JUUSE,SAROS,74,goalie,86
+NEW JERSEY,New Jersey Devils,JACK,HUGHES,86,playmaker,92
+NEW JERSEY,New Jersey Devils,NICO,HISCHIER,13,playmaker,88
+NEW JERSEY,New Jersey Devils,JESPER,BRATT,63,sniper,89
+NEW JERSEY,New Jersey Devils,TIMO,MEIER,28,power,84
+NEW JERSEY,New Jersey Devils,DOUGIE,HAMILTON,7,offd,85
+NEW JERSEY,New Jersey Devils,LUKE,HUGHES,43,offd,85
+NEW JERSEY,New Jersey Devils,JACOB,MARKSTROM,25,goalie,85
+NY ISLANDERS,New York Islanders,MATHEW,BARZAL,13,playmaker,86
+NY ISLANDERS,New York Islanders,BO,HORVAT,14,sniper,85
+NY ISLANDERS,New York Islanders,ANDERS,LEE,27,power,80
+NY ISLANDERS,New York Islanders,KYLE,PALMIERI,21,sniper,80
+NY ISLANDERS,New York Islanders,MATTHEW,SCHAEFER,48,offd,84
+NY ISLANDERS,New York Islanders,RYAN,PULOCK,6,defd,81
+NY ISLANDERS,New York Islanders,ILYA,SOROKIN,30,goalie,91
+NY RANGERS,New York Rangers,ARTEMI,PANARIN,10,playmaker,91
+NY RANGERS,New York Rangers,MIKA,ZIBANEJAD,93,sniper,85
+NY RANGERS,New York Rangers,J.T.,MILLER,8,power,86
+NY RANGERS,New York Rangers,VINCENT,TROCHECK,16,playmaker,83
+NY RANGERS,New York Rangers,ALEXIS,LAFRENIERE,13,sniper,83
+NY RANGERS,New York Rangers,ADAM,FOX,23,offd,91
+NY RANGERS,New York Rangers,IGOR,SHESTERKIN,31,goalie,94
+OTTAWA,Ottawa Senators,BRADY,TKACHUK,7,power,90
+OTTAWA,Ottawa Senators,TIM,STUTZLE,18,playmaker,89
+OTTAWA,Ottawa Senators,DRAKE,BATHERSON,19,sniper,84
+OTTAWA,Ottawa Senators,CLAUDE,GIROUX,28,playmaker,82
+OTTAWA,Ottawa Senators,JAKE,SANDERSON,85,offd,87
+OTTAWA,Ottawa Senators,THOMAS,CHABOT,72,offd,84
+OTTAWA,Ottawa Senators,LINUS,ULLMARK,35,goalie,87
+PHILADELPHIA,Philadelphia Flyers,TRAVIS,KONECNY,11,sniper,87
+PHILADELPHIA,Philadelphia Flyers,MATVEI,MICHKOV,39,sniper,86
+PHILADELPHIA,Philadelphia Flyers,TREVOR,ZEGRAS,46,playmaker,82
+PHILADELPHIA,Philadelphia Flyers,OWEN,TIPPETT,74,sniper,81
+PHILADELPHIA,Philadelphia Flyers,TRAVIS,SANHEIM,6,defd,84
+PHILADELPHIA,Philadelphia Flyers,CAM,YORK,8,offd,82
+PHILADELPHIA,Philadelphia Flyers,DAN,VLADAR,80,goalie,82
+PHOENIX,Utah Mammoth,CLAYTON,KELLER,9,playmaker,88
+PHOENIX,Utah Mammoth,DYLAN,GUENTHER,11,sniper,87
+PHOENIX,Utah Mammoth,LOGAN,COOLEY,92,playmaker,85
+PHOENIX,Utah Mammoth,NICK,SCHMALTZ,8,playmaker,84
+PHOENIX,Utah Mammoth,JJ,PETERKA,77,sniper,84
+PHOENIX,Utah Mammoth,MIKHAIL,SERGACHEV,98,offd,87
+PHOENIX,Utah Mammoth,KAREL,VEJMELKA,70,goalie,84
+PITTSBURGH,Pittsburgh Penguins,SIDNEY,CROSBY,87,playmaker,92
+PITTSBURGH,Pittsburgh Penguins,EVGENI,MALKIN,71,playmaker,85
+PITTSBURGH,Pittsburgh Penguins,BRYAN,RUST,17,sniper,83
+PITTSBURGH,Pittsburgh Penguins,RICKARD,RAKELL,67,sniper,83
+PITTSBURGH,Pittsburgh Penguins,ERIK,KARLSSON,65,offd,85
+PITTSBURGH,Pittsburgh Penguins,KRIS,LETANG,58,offd,82
+PITTSBURGH,Pittsburgh Penguins,TRISTAN,JARRY,35,goalie,80
+ST. LOUIS,St. Louis Blues,ROBERT,THOMAS,18,playmaker,87
+ST. LOUIS,St. Louis Blues,JORDAN,KYROU,25,sniper,85
+ST. LOUIS,St. Louis Blues,PAVEL,BUCHNEVICH,89,playmaker,84
+ST. LOUIS,St. Louis Blues,DYLAN,HOLLOWAY,81,power,83
+ST. LOUIS,St. Louis Blues,COLTON,PARAYKO,55,defd,85
+ST. LOUIS,St. Louis Blues,JUSTIN,FAULK,72,offd,81
+ST. LOUIS,St. Louis Blues,JORDAN,BINNINGTON,50,goalie,85
+SAN JOSE,San Jose Sharks,MACKLIN,CELEBRINI,71,playmaker,90
+SAN JOSE,San Jose Sharks,WILL,SMITH,2,playmaker,84
+SAN JOSE,San Jose Sharks,WILLIAM,EKLUND,72,playmaker,82
+SAN JOSE,San Jose Sharks,TYLER,TOFFOLI,73,sniper,82
+SAN JOSE,San Jose Sharks,ALEXANDER,WENNBERG,21,playmaker,78
+SAN JOSE,San Jose Sharks,DMITRY,ORLOV,9,defd,80
+SAN JOSE,San Jose Sharks,YAROSLAV,ASKAROV,30,goalie,83
+TAMPA BAY,Tampa Bay Lightning,NIKITA,KUCHEROV,86,playmaker,97
+TAMPA BAY,Tampa Bay Lightning,BRAYDEN,POINT,21,sniper,90
+TAMPA BAY,Tampa Bay Lightning,JAKE,GUENTZEL,59,sniper,89
+TAMPA BAY,Tampa Bay Lightning,BRANDON,HAGEL,38,power,87
+TAMPA BAY,Tampa Bay Lightning,ANTHONY,CIRELLI,71,playmaker,84
+TAMPA BAY,Tampa Bay Lightning,VICTOR,HEDMAN,77,offd,88
+TAMPA BAY,Tampa Bay Lightning,ANDREI,VASILEVSKIY,88,goalie,94
+TORONTO,Toronto Maple Leafs,AUSTON,MATTHEWS,34,sniper,95
+TORONTO,Toronto Maple Leafs,WILLIAM,NYLANDER,88,sniper,91
+TORONTO,Toronto Maple Leafs,JOHN,TAVARES,91,playmaker,85
+TORONTO,Toronto Maple Leafs,MATTHEW,KNIES,23,power,84
+TORONTO,Toronto Maple Leafs,MORGAN,RIELLY,44,offd,84
+TORONTO,Toronto Maple Leafs,CHRIS,TANEV,8,defd,82
+TORONTO,Toronto Maple Leafs,ANTHONY,STOLARZ,41,goalie,87
+VANCOUVER,Vancouver Canucks,ELIAS,PETTERSSON,40,playmaker,85
+VANCOUVER,Vancouver Canucks,BROCK,BOESER,6,sniper,83
+VANCOUVER,Vancouver Canucks,CONOR,GARLAND,8,playmaker,82
+VANCOUVER,Vancouver Canucks,JAKE,DEBRUSK,74,sniper,81
+VANCOUVER,Vancouver Canucks,QUINN,HUGHES,43,offd,95
+VANCOUVER,Vancouver Canucks,FILIP,HRONEK,17,offd,82
+VANCOUVER,Vancouver Canucks,THATCHER,DEMKO,35,goalie,86
+WASHINGTON,Washington Capitals,ALEX,OVECHKIN,8,sniper,90
+WASHINGTON,Washington Capitals,DYLAN,STROME,17,playmaker,86
+WASHINGTON,Washington Capitals,TOM,WILSON,43,enforcer,86
+WASHINGTON,Washington Capitals,ALIAKSEI,PROTAS,21,sniper,84
+WASHINGTON,Washington Capitals,JOHN,CARLSON,74,offd,84
+WASHINGTON,Washington Capitals,JAKOB,CHYCHRUN,6,offd,85
+WASHINGTON,Washington Capitals,LOGAN,THOMPSON,48,goalie,89
+NORTH AMERICA,All-stars (Vegas/Columbus/Minnesota/Seattle),JACK,EICHEL,9,playmaker,93
+NORTH AMERICA,All-stars (Vegas/Columbus/Minnesota/Seattle),MITCH,MARNER,93,playmaker,92
+NORTH AMERICA,All-stars (Vegas/Columbus/Minnesota/Seattle),MATT,BOLDY,12,sniper,88
+NORTH AMERICA,All-stars (Vegas/Columbus/Minnesota/Seattle),JARED,MCCANN,19,sniper,82
+NORTH AMERICA,All-stars (Vegas/Columbus/Minnesota/Seattle),ZACH,WERENSKI,8,offd,93
+NORTH AMERICA,All-stars (Vegas/Columbus/Minnesota/Seattle),BROCK,FABER,7,defd,86
+NORTH AMERICA,All-stars (Vegas/Columbus/Minnesota/Seattle),ADIN,HILL,33,goalie,84
+WORLD,All-stars (Vegas/Columbus/Minnesota/Seattle),KIRILL,KAPRIZOV,97,sniper,95
+WORLD,All-stars (Vegas/Columbus/Minnesota/Seattle),KIRILL,MARCHENKO,86,sniper,86
+WORLD,All-stars (Vegas/Columbus/Minnesota/Seattle),TOMAS,HERTL,48,power,84
+WORLD,All-stars (Vegas/Columbus/Minnesota/Seattle),JOEL,ERIKSSON EK,14,power,85
+WORLD,All-stars (Vegas/Columbus/Minnesota/Seattle),IVAN,PROVOROV,9,defd,82
+WORLD,All-stars (Vegas/Columbus/Minnesota/Seattle),ADAM,LARSSON,6,defd,81
+WORLD,All-stars (Vegas/Columbus/Minnesota/Seattle),FILIP,GUSTAVSSON,32,goalie,86
+NHL ELITE,All-stars (Vegas/Columbus/Minnesota/Seattle),ADAM,FANTILLI,19,sniper,85
+NHL ELITE,All-stars (Vegas/Columbus/Minnesota/Seattle),SEAN,MONAHAN,23,playmaker,84
+NHL ELITE,All-stars (Vegas/Columbus/Minnesota/Seattle),MATTY,BENIERS,10,playmaker,82
+NHL ELITE,All-stars (Vegas/Columbus/Minnesota/Seattle),JORDAN,EBERLE,7,sniper,81
+NHL ELITE,All-stars (Vegas/Columbus/Minnesota/Seattle),SHEA,THEODORE,27,offd,86
+NHL ELITE,All-stars (Vegas/Columbus/Minnesota/Seattle),ALEX,PIETRANGELO,7,defd,82
+NHL ELITE,All-stars (Vegas/Columbus/Minnesota/Seattle),JOEY,DACCORD,35,goalie,86

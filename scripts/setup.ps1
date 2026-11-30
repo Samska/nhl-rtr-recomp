@@ -18,7 +18,9 @@ param(
     [Parameter(Mandatory = $true)][string]$Disc,
     [switch]$NoShortcut
 )
-$ErrorActionPreference = 'Stop'
+# Not 'Stop': Windows PowerShell turns any native stderr line into a fatal error.
+# Native exit codes are checked by Run; cmdlets that must not fail use -ErrorAction Stop.
+$ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
@@ -34,7 +36,7 @@ foreach ($tool in 'git', 'python') {
 }
 $pyver = & python -c "import sys; print(sys.version_info >= (3, 11))"
 if ($pyver -ne 'True') { throw 'Python 3.11 ou mais novo e necessario.' }
-$cue = (Resolve-Path $Disc).Path
+$cue = (Resolve-Path $Disc -ErrorAction Stop).Path
 if ([IO.Path]::GetExtension($cue) -ne '.cue') { throw "Passe o arquivo .cue do seu dump (recebido: $cue)" }
 
 Step 'Baixando submodulos (psxrecomp, recomp-ui)'
@@ -65,8 +67,8 @@ foreach ($line in Get-Content $cue) {
     if ($line -match '^\s*FILE\s+"(.+)"') {
         $dst = Join-Path 'disc' $Matches[1]
         if (-not (Test-Path $dst)) {
-            try { New-Item -ItemType HardLink -Path $dst -Target (Join-Path $srcDir $Matches[1]) | Out-Null }
-            catch { Copy-Item (Join-Path $srcDir $Matches[1]) $dst }
+            try { New-Item -ItemType HardLink -Path $dst -Target (Join-Path $srcDir $Matches[1]) -ErrorAction Stop | Out-Null }
+            catch { Copy-Item (Join-Path $srcDir $Matches[1]) $dst -ErrorAction Stop }
         }
     }
 }

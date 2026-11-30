@@ -6,6 +6,7 @@
 # (F10: Display / PGXP / Controls pages). Original-hardware values in brackets.
 #   internal_resolution 4k [native]   texture_filtering xbr [nearest]
 #   geometry/perspective/pgxp_cpu/pgxp_depth true [false]
+#   fullscreen 1 = borderless [0 windowed, 2 exclusive]; Alt+Enter toggles
 #   anisotropic_filtering 16 [1]   texture_lod mipmap [off]   accurate_blending true [false]
 #   audio spu_hq true [false]
 #   controller p1_mode digital = no vibration; "analog" (DualShock) enables vibration.
@@ -14,7 +15,7 @@ settings_format = 2
 [video]
 renderer          = "opengl"
 window_width      = 1280
-fullscreen        = 0
+fullscreen        = 1
 render_thread = false
 present_thread = false
 frame_generation = false

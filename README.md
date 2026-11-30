@@ -26,7 +26,8 @@ settings are kept.
 
 ## What you get
 
-The game starts as the original (English, 1999-2000 rosters) with better graphics and 16:9 widescreen.
+The game starts as the original (English, 1999-2000 rosters) with better graphics, 16:9 widescreen
+and borderless fullscreen (**Alt+Enter** switches to a window; F10 > Display > Fullscreen sets the default).
 Everything that changes content is a mod you turn on in the launcher: **F10** > **Mods**.
 
 Graphics upgrades, on by default (each one can be turned off in F10 > Display / PGXP):

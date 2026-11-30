@@ -1,16 +1,34 @@
 format_version = 2
 
+# Content mods are off by default, so the game starts as the original.
+# Turn them on in the launcher (F10) > Mods.
+
 [[package]]
-id = "psx.enhancement.cd-speed"
+id = "nhl.content.roster-2025-26"
 version = "1.0.0"
 
 [[feature]]
-package_id = "psx.enhancement.cd-speed"
-id = "cd-speed"
-enabled = true
+package_id = "nhl.content.roster-2025-26"
+id = "roster"
+enabled = false
 
-[feature.values]
-multiplier = 4
+[[package]]
+id = "nhl.content.new-teams"
+version = "1.0.0"
+
+[[feature]]
+package_id = "nhl.content.new-teams"
+id = "new-teams"
+enabled = false
+
+[[package]]
+id = "nhl.localization.pt-br"
+version = "1.0.0"
+
+[[feature]]
+package_id = "nhl.localization.pt-br"
+id = "pt-br"
+enabled = false
 
 [[package]]
 id = "nhl.enhancement.widescreen"
@@ -19,4 +37,16 @@ version = "1.0.0"
 [[feature]]
 package_id = "nhl.enhancement.widescreen"
 id = "widescreen"
-enabled = true
+enabled = false
+
+[[package]]
+id = "psx.enhancement.cd-speed"
+version = "1.0.0"
+
+[[feature]]
+package_id = "psx.enhancement.cd-speed"
+id = "cd-speed"
+enabled = false
+
+[feature.values]
+multiplier = 4

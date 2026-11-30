@@ -112,7 +112,7 @@ def main():
         'description = "Menus and texts in Portuguese. Disable to return to English."',
         'group = "Localization"',
         'channel = "experimental"',
-        "default_enabled = true",
+        "default_enabled = false",
     ]
     for off, old, new in exe_changes:
         lines += ["", "[[patch]]", 'feature = "pt-br"', 'target = "main_exe"',

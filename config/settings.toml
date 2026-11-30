@@ -1,31 +1,64 @@
-# Player preferences for NHL Rock the Rink Recompiled (master copy).
-# The runtime reads build-release\settings.toml (beside the exe); builds never
-# overwrite it. scripts/setup.ps1 copies this file there on first setup;
-# delete build-release\settings.toml and re-run setup to restore these defaults.
-# Keys/choices: psxrecomp/recompiler/src/player_settings.h
+# psxrecomp user settings - written by the launcher. Safe to hand-edit.
+# Overrides the bundled game.toml; the command line overrides this file.
 #
-# Defaults before this file existed (title baseline / runtime defaults):
-#   internal_resolution = "4x"   (framework default)
-#   texture_filtering   = runtime default
-#   geometry_correction = false, perspective_texturing = false (PGXP off)
-#   vsync               = on     (game.toml [video] default, RuntimeConfig video_vsync=1)
+# NHL Rock the Rink defaults (2026-11-30): graphics upgrades ON, content mods OFF
+# (turn mods on in F10 > Mods). Every value below can be changed in the launcher
+# (F10: Display / PGXP / Controls pages). Original-hardware values in brackets.
+#   internal_resolution 4k [native]   texture_filtering xbr [nearest]
+#   geometry/perspective/pgxp_cpu/pgxp_depth true [false]
+#   anisotropic_filtering 16 [1]   texture_lod mipmap [off]   accurate_blending true [false]
+#   audio spu_hq true [false]
+#   controller p1_mode digital = no vibration; "analog" (DualShock) enables vibration.
 settings_format = 2
 
 [video]
-# aspect_ratio here is ignored: PSX widescreen is mod-owned (mod nhl.enhancement.widescreen).
-# aspect_ratio = "16:9"
-internal_resolution = "4k"        # 2880x2160 for 4:3
-texture_filtering = "xbr"         # nearest | bilinear | stable | xbr
-geometry_correction = true        # PGXP vertex correction (needs PGXP build flavor)
-perspective_texturing = true      # PGXP perspective-correct textures
-pgxp_cpu_mode = true              # PGXP CPU propagation (more precise vertices)
-anisotropic_filtering = 16       # sharper textures at grazing angles (ice)
-texture_lod = "mipmap"           # less shimmer on distant textures
-pgxp_depth_buffer = true         # fixes polygon sorting
-accurate_blending = true         # correct semi-transparency
-fmv_filter = "bicubic"           # smoother intro/attract videos
+renderer          = "opengl"
+window_width      = 1280
+fullscreen        = 0
+render_thread = false
+present_thread = false
+frame_generation = false
+vsync             = "on"
+frame_interpolation = false
+frame_interpolation_fps = 0
+aspect_ratio      = "4:3"
+internal_resolution = "4k"
+texture_filtering = "xbr"
+geometry_correction = true
+perspective_texturing = true
+pgxp_cpu_mode = true
+anisotropic_filtering = 16
+texture_lod = "mipmap"
+pgxp_depth_buffer = true
+accurate_blending = true
+fmv_filter = "bicubic"
 fmv_chroma_smoothing = true
-rewind = true                    # F8
+rewind = true
 
 [audio]
-spu_hq = true                    # enhanced audio mix
+volume = 100
+spu_hq = true
+
+[launcher]
+skip_launcher = false
+
+[memcard]
+dir     = "../saves"
+card1   = "../saves/card1.mcd"
+card2   = "../saves/card2.mcd"
+enable1 = true
+enable2 = true
+
+[controller]
+p1_device = "keyboard"
+p1_mode   = "digital"
+p1_deadzone = 3276
+p2_device = "none"
+p2_mode   = "digital"
+p2_deadzone = 3276
+multitap  = false
+multitap_analog = false
+deadzone  = 3276
+
+[localization]
+language = "en"

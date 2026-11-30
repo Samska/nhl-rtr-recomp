@@ -16,7 +16,7 @@ name = "Widescreen 16:9"
 description = "Experimental 16:9 view. Disable to return to 4:3."
 group = "Visual"
 channel = "experimental"
-default_enabled = true
+default_enabled = false
 
 [[plugin]]
 feature = "widescreen"

@@ -58,14 +58,13 @@ def clamp(v):
     return max(45, min(100, v))
 
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    disc = Disc(Path(sys.argv[1]))
+def build(cue, csv_path, renames, pkg_id, pkg_name, pkg_desc, feature_id, feature_name, feature_desc):
+    """Rewrite the teams listed in csv_path (and rename teams) in FRONT.BIN; write a mod package."""
+    disc = Disc(Path(cue))
     FRONT_LBA = disc.lba("FRONT.BIN")
     stock = bytearray(disc.read("FRONT.BIN"))
     buf = bytearray(stock)
-    rows = list(csv.DictReader((HERE / "roster_2025_26.csv").open(encoding="utf-8")))
+    rows = list(csv.DictReader(Path(csv_path).open(encoding="utf-8")))
     by_team = {}
     for r in rows:
         by_team.setdefault(r["team_slot"], []).append(r)
@@ -91,12 +90,11 @@ def main():
                 assert buf[base + 64] != 2, (slot, k)
                 for j, off in enumerate(ROLE[p["role"]]):
                     buf[rat + j] = clamp(o + off)
-    for old, new in TEAM_RENAMES.items():
+    for old, new in renames.items():
         hits = [i for i in range(len(buf)) if buf.startswith(old.encode() + b"\0", i)]
         assert len(hits) == 1, (old, hits)
         put_str(buf, hits[0], new, TEAM_NAME_FIELD)
 
-    # contiguous changed ranges -> overlays
     # changed bytes merged into ranges; gaps under 1 KiB are carried as stock bytes
     diff = [i for i in range(len(buf)) if buf[i] != stock[i]]
     ranges = []
@@ -105,39 +103,37 @@ def main():
             ranges[-1][1] = i + 1
         else:
             ranges.append([i, i + 1])
-    pkg = ROOT / "mods" / "preloaded" / "packages" / "nhl.content.roster-2025-26" / "1.0.0"
+    pkg = ROOT / "mods" / "preloaded" / "packages" / pkg_id / "1.0.0"
     (pkg / "assets").mkdir(parents=True, exist_ok=True)
-    disc_sha = sha256_file(disc.bin)
     lines = [
         "format_version = 6",
-        'id = "nhl.content.roster-2025-26"',
+        f'id = "{pkg_id}"',
         'version = "1.0.0"',
-        'name = "Rosters 2025-26 (unofficial)"',
-        'author = "local"',
-        'description = "Replaces player names, numbers and ratings with 2025-26 NHL rosters. '
-        'Winnipeg plays in the Atlanta slot and Utah in the Phoenix slot; uniforms and logos stay as on the disc."',
+        f'name = "{pkg_name}"',
+        'author = "nhl-rtr-recomp"',
+        f'description = "{pkg_desc}"',
         'resolver = "declarative"',
         'save_compatibility = "shared"',
         "",
         "[[target]]",
         'game_id = "SLUS-01085"',
-        f'disc_sha256 = "{disc_sha}"',
+        f'disc_sha256 = "{sha256_file(disc.bin)}"',
         "",
         "[[feature]]",
-        'id = "roster"',
-        'name = "Rosters 2025-26"',
-        'description = "Unofficial 2025-26 rosters. Disable to restore the original 1999-2000 players."',
+        f'id = "{feature_id}"',
+        f'name = "{feature_name}"',
+        f'description = "{feature_desc}"',
         'group = "Content"',
         'channel = "experimental"',
-        "default_enabled = true",
+        "default_enabled = false",
     ]
-    for n, (a, b) in enumerate(ranges):
+    for a, b in ranges:
         name = f"assets/front_{a:06x}.bin"
         (pkg / name).write_bytes(bytes(buf[a:b]))
         lines += [
             "",
             "[[overlay]]",
-            'feature = "roster"',
+            f'feature = "{feature_id}"',
             'target = "disc_user"',
             f"offset = {FRONT_LBA * 2048 + a}",
             f'file = "{name}"',
@@ -145,8 +141,20 @@ def main():
             f'expected_sha256 = "{hashlib.sha256(bytes(stock[a:b])).hexdigest()}"',
         ]
     (pkg / "manifest.toml").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"{len(rows)} players, {len(ranges)} overlay ranges: "
+    print(f"{pkg_id}: {len(rows)} players, {len(ranges)} overlay ranges: "
           + ", ".join(f"0x{a:x}-0x{b:x}" for a, b in ranges))
+    return ranges
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    build(sys.argv[1], HERE / "roster_2025_26.csv", TEAM_RENAMES,
+          "nhl.content.roster-2025-26", "Rosters 2025-26 (unofficial)",
+          "Replaces player names, numbers and ratings of the 28 NHL teams with 2025-26 rosters. "
+          "Winnipeg plays in the Atlanta slot and Utah in the Phoenix slot; uniforms and logos stay as on the disc.",
+          "roster", "Rosters 2025-26",
+          "Unofficial 2025-26 rosters for the NHL teams. Off: the original 1999-2000 players.")
 
 
 if __name__ == "__main__":

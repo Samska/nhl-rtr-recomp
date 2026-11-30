@@ -26,18 +26,32 @@ settings are kept.
 
 ## What you get
 
-- 4K internal resolution, PGXP, xBR texture filtering, 16x anisotropic filtering
-- 16:9 widescreen in matches (menus stay 4:3) and 4x CD speed
+The game starts as the original (English, 4:3, 1999-2000 rosters) with better graphics.
+Everything that changes content is a mod you turn on in the launcher: **F10** > **Mods**.
+
+Graphics upgrades, on by default (each one can be turned off in F10 > Display / PGXP):
+
+- 4K internal resolution, PGXP, xBR texture filtering, 16x anisotropic filtering, mipmaps
 - Accurate blending, HQ audio, smoother FMVs, rewind on **F8**
-- **F10** opens the launcher menu (controls, mods). Settings live in
-  `build-release\settings.toml`.
-- 2025-26 NHL rosters (unofficial): names, numbers and ratings. Winnipeg plays in the
-  Atlanta slot and Utah in the Phoenix slot (old logos/uniforms stay). Columbus, Minnesota,
-  Vegas and Seattle stars fill the NORTH AMERICA / WORLD / NHL ELITE teams.
+
+Mods, off by default:
+
+- **Widescreen 16:9** in matches (menus stay 4:3) and **CD Speed** (4x faster loading).
+- **Rosters 2025-26** (unofficial): names, numbers and ratings of the 28 NHL teams. Winnipeg
+  plays in the Atlanta slot and Utah in the Phoenix slot (old logos/uniforms stay).
   Edit `mods_src/roster/roster_2025_26.csv` and run the installer again to change them.
-- Menus in Brazilian Portuguese (no accents: the game font has none; some words are
-  abbreviated to fit). Turn off **Portugues (Brasil)** in the launcher's Mods page for English.
-- Both are mods built from your disc at install time; the disc itself is never modified.
+- **New teams**: the NORTH AMERICA, WORLD and NHL ELITE all-star teams become Vegas, Seattle
+  and Minnesota with 2025-26 rosters (`mods_src/newteams`). Columbus does not fit: the other
+  slots are the game's own teams and your custom team. Works with or without the roster mod.
+- **Portugues (Brasil)**: menus in Brazilian Portuguese (no accents: the game font has none;
+  some words are abbreviated to fit).
+- **HD Texture Packs**: see below.
+
+All of them are built from your disc at install time; the disc itself is never modified.
+
+Controller vibration: in F10 > Controls set player 1's input to your controller and the
+type to Analog (DualShock), then turn VIBRATION on in the game's Options. The game drives the
+rumble itself; turn VIBRATION off in the game's Options to stop it.
 
 <details>
 <summary>Troubleshooting and technical details</summary>

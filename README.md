@@ -27,13 +27,19 @@ settings are kept.
 ## What you get
 
 The game starts as the original (English, 1999-2000 rosters) with better graphics, 16:9 widescreen
-and borderless fullscreen (**Alt+Enter** switches to a window; F10 > Display > Fullscreen sets the default).
-Everything that changes content is a mod you turn on in the launcher: **F10** > **Mods**.
+and borderless fullscreen (**Alt+Enter** switches to a window).
 
-Graphics upgrades, on by default (each one can be turned off in F10 > Display / PGXP):
+**Settings and mods**: press **F10** in game for the quick menu (fullscreen, renderer, VSync, volume,
+controller port). The full launcher, with the **Settings** (General / Display / PGXP) and **Mods** pages
+and the controller setup, is in F10 > **System** > **Return to launcher** (press it twice); press
+**Play** there to go back to the game. Everything that changes content is a mod, off by default.
+
+Graphics upgrades, on by default (each one can be turned off in the launcher's Settings > Display / PGXP):
 
 - 4K internal resolution, PGXP, xBR texture filtering, 16x anisotropic filtering, mipmaps
-- **Widescreen 16:9** in matches (menus stay 4:3); turn it off in F10 > Mods for 4:3
+- **Widescreen 16:9** in matches; turn it off in the launcher's Mods page for 4:3
+- **Blurred side bars**: menus, videos and other 4:3 screens get a blurred, darkened copy of the
+  picture beside them instead of black bars (Mods page; OpenGL renderer)
 - Accurate blending, HQ audio, smoother FMVs, rewind on **F8**
 
 Mods, off by default:
@@ -51,7 +57,7 @@ Mods, off by default:
 
 All of them are built from your disc at install time; the disc itself is never modified.
 
-Controller vibration: in F10 > Controls set player 1's input to your controller and the
+Controller vibration: on the launcher's main page set player 1's input to your controller and the
 type to Analog (DualShock), then turn VIBRATION on in the game's Options. The game drives the
 rumble itself; turn VIBRATION off in the game's Options to stop it.
 

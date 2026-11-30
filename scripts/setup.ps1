@@ -59,10 +59,11 @@ if ([IO.Path]::GetExtension($cue) -ne '.cue') { throw "Pass the .cue file of you
 Step 'Fetching submodules (psxrecomp, recomp-ui)'
 Run git submodule update --init --recursive
 
-Step 'Applying local psxrecomp patch'
-$patch = Join-Path $root 'patches\psxrecomp-test-registration.patch'
-& git -C psxrecomp apply --reverse --check $patch 2>$null
-if ($LASTEXITCODE -ne 0) { Run git -C psxrecomp apply $patch } else { Write-Host 'already applied' }
+Step 'Applying local psxrecomp patches'
+foreach ($patch in Get-ChildItem (Join-Path $root 'patches') -Filter 'psxrecomp-*.patch' | Sort-Object Name) {
+    & git -C psxrecomp apply --reverse --check $patch.FullName 2>$null
+    if ($LASTEXITCODE -ne 0) { Run git -C psxrecomp apply $patch.FullName } else { Write-Host "$($patch.Name): already applied" }
+}
 
 Step 'Preparing toolchain (clang + cmake, shared cache)'
 $tc = & python psxrecomp\psxrecomp_cli.py ensure-toolchain --project-root . 2>&1 | Tee-Object -Variable tcLog

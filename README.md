@@ -1,103 +1,63 @@
 # NHL Rock the Rink Recompiled
 
-Static recompilation (PlayStation → native PC) of **NHL Rock the Rink**
-(USA, SLUS-01085), built with [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp)
-and the [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) launcher.
+**NHL Rock the Rink** (PS1, USA) running natively on Windows in 4K and widescreen,
+via static recompilation with [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp).
 
-> **This repository contains no game data.** No disc image, BIOS, textures, audio,
-> video, text or recompiled code. You supply **your own dump** of the disc and the
-> setup script generates everything locally on your machine.
+> This repository contains **no game data**. You use your own disc dump and the
+> installer rebuilds the game from it on your PC.
 
-## What comes preconfigured
+## Install (Windows 10/11, x64)
 
-| Feature | Default |
-|---|---|
-| Internal resolution | 4K (2880×2160) |
-| PGXP (geometry, perspective, CPU, depth buffer) | on |
-| Texture filtering | xBR, 16× anisotropic, mipmaps |
-| 16:9 widescreen (mod `nhl.enhancement.widescreen`) | on in-game; menus and 2D screens stay 4:3 |
-| CD speed | 4× (mod `psx.enhancement.cd-speed`) |
-| Accurate blending, HQ SPU audio, bicubic FMV | on |
-| Rewind | F8 |
-| FRONT.BIN / INGAME.BIN overlays | precompiled to native code from your disc |
+You need your own **NHL Rock the Rink (USA)** dump as `.cue` + `.bin`.
 
-Tweak everything in `build-release\settings.toml` (option list in
-`psxrecomp/recompiler/src/player_settings.h`). F10 opens the launcher menu in-game.
+1. Open **PowerShell** and paste:
+   ```powershell
+   irm https://raw.githubusercontent.com/Samska/nhl-rtr-recomp/main/install.ps1 | iex
+   ```
+   Or download [`Install.bat`](https://raw.githubusercontent.com/Samska/nhl-rtr-recomp/main/Install.bat) and double-click it.
+2. Pick your `.cue` file when asked.
+3. Wait for the build (about 10 to 60 minutes the first time).
+4. Play with the **NHL Rock the Rink (Recomp)** shortcut on your desktop.
 
-## Requirements (Windows 10/11, x64)
+The installer handles everything else: Git and Python (through winget, if missing),
+the compiler toolchain, and the game code, recompiled from your own disc. It installs
+to `%USERPROFILE%\Games\nhl-rtr-recomp`. Run it again any time to update; your
+settings are kept.
 
-- [Git for Windows](https://git-scm.com/download/win)
-- [Python 3.11+](https://www.python.org/downloads/) (tick "Add python.exe to PATH")
-- ~6 GB free and an internet connection (submodules + the clang/cmake toolchain,
-  downloaded automatically by PSXRecomp to `%USERPROFILE%\.local\share\retcomm`)
-- Your dump of **NHL Rock the Rink (USA)** as `.cue` + `.bin`. Setup checks the hashes:
+## What you get
 
-| Data track | Value |
-|---|---|
-| Size | 517174224 bytes |
-| MD5 | `7716e2703cae647b647b560f77f2860e` |
-| SHA-1 | `075e745790b520ae12a810878b6dc899a9c9fa0c` |
+- 4K internal resolution, PGXP, xBR texture filtering, 16x anisotropic filtering
+- 16:9 widescreen in matches (menus stay 4:3) and 4x CD speed
+- Accurate blending, HQ audio, smoother FMVs, rewind on **F8**
+- **F10** opens the launcher menu (controls, mods). Settings live in
+  `build-release\settings.toml`.
 
-No BIOS is needed: the runtime uses the OpenBIOS (MIT) bundled with PSXRecomp.
+<details>
+<summary>Troubleshooting and technical details</summary>
 
-## Installation
+- **"not a matching dump"**: the data track must be 517174224 bytes,
+  MD5 `7716e2703cae647b647b560f77f2860e`, SHA-1 `075e745790b520ae12a810878b6dc899a9c9fa0c`.
+- **No winget**: install [Git](https://git-scm.com/download/win) and
+  [Python 3.11+](https://www.python.org/downloads/) yourself, then run the installer again.
+- **Manual setup**: `git clone --recursive https://github.com/Samska/nhl-rtr-recomp.git`, then
+  `powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -Disc "C:\path\game.cue"`.
+- **Without the shortcut**: from `build-release\` run
+  `.\NHL_Rock_the_Rink_Recompiled.exe --game game.toml --disc "..\disc\NHL Rock the Rink.cue" --no-launcher`.
+- No BIOS is needed (PSXRecomp bundles the MIT OpenBIOS). Uses about 6 GB of disk;
+  the toolchain is cached in `%USERPROFILE%\.local\share\retcomm`.
+- What the build does: fetches the `psxrecomp` and `recomp-ui` submodules, applies
+  `patches/`, verifies the disc, recompiles the game EXE and the FRONT.BIN / INGAME.BIN
+  overlays to C in `generated/` (never committed; overlays declared in `aot/overlays.json`),
+  builds `build-release\NHL_Rock_the_Rink_Recompiled.exe` and copies the defaults from `config/`.
+- Updated rosters, HD textures and translations are derived from game data and are
+  not distributed here.
 
-In PowerShell:
-
-```powershell
-git clone --recursive https://github.com/Samska/nhl-rtr-recomp.git
-cd nhl-rtr-recomp
-powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -Disc "C:\path\NHL Rock the Rink.cue"
-```
-
-Setup:
-
-1. fetches the submodules and applies `patches/` to PSXRecomp;
-2. prepares the clang/cmake toolchain;
-3. verifies your disc;
-4. recompiles the game executable and overlays to C **from your disc** (`generated/`, never committed);
-5. builds `build-release\NHL_Rock_the_Rink_Recompiled.exe`;
-6. installs the default settings and creates a desktop shortcut.
-
-The first run takes roughly 10 to 60 minutes depending on the machine. To update,
-run `git pull`, `git submodule update --init --recursive` and setup again.
-Your settings in `build-release\settings.toml` are not overwritten.
-
-## Playing
-
-Use the **NHL Rock the Rink (Recomp)** shortcut or, from `build-release\`:
-
-```powershell
-.\NHL_Rock_the_Rink_Recompiled.exe --game game.toml --disc "..\disc\NHL Rock the Rink.cue" --no-launcher
-```
-
-Without `--no-launcher` the recomp-ui launcher opens (controls, mods, disc).
-Saves live in `build-release\saves\`.
-
-## Optional content not included
-
-Updated rosters, HD textures and translations are derived from the game's data and
-are **not distributed** here. If they are ever published, it will be as tools that
-generate that content from your own disc.
-
-## Layout
-
-| Path | Contents |
-|---|---|
-| `game.toml`, `game_options.toml` | title config for PSXRecomp |
-| `seeds/ghidra_funcs.txt` | function addresses (numbers only) for the recompiler |
-| `aot/overlays.json` | declarative overlay profile (addresses and hashes, no game bytes) |
-| `src/`, `mods/` | 16:9 widescreen plugin and package |
-| `config/` | default `settings.toml` and mod state |
-| `patches/` | local PSXRecomp fix (test registration at configure time) |
-| `scripts/setup.ps1` | full install |
-| `psxrecomp/`, `recomp-ui/` | submodules (not vendored) |
+</details>
 
 ## License
 
-The files in this repository are under the [MIT license](LICENSE). PSXRecomp is
-licensed under [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)
-with the author's [additional permissions](https://github.com/RetroPortingToolKit/psxrecomp/blob/main/PERMISSIONS.md):
-the executable you build is **for free, non-commercial use only**.
-NHL Rock the Rink and all of its content belong to their respective owners.
-This project is not affiliated with them.
+Files in this repository are [MIT](LICENSE). PSXRecomp is
+[PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)
+with the author's [additional permissions](https://github.com/RetroPortingToolKit/psxrecomp/blob/main/PERMISSIONS.md),
+so the executable you build is **for free, non-commercial use only**.
+NHL Rock the Rink belongs to its respective owners; this project is not affiliated with them.

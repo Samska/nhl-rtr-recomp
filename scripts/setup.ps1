@@ -11,11 +11,14 @@
   5. Builds build-release\NHL_Rock_the_Rink_Recompiled.exe and installs the
      default settings (4K, PGXP, xBR, widescreen, CD x4) on first setup.
 
+  Without -Disc it reuses the disc from a previous run, or opens a file picker.
+  Most people should just double-click Install.bat instead.
+
 .EXAMPLE
-  .\scripts\setup.ps1 -Disc "D:\Jogos\PS1\NHL Rock the Rink.cue"
+  .\scripts\setup.ps1 -Disc "D:\Games\PS1\NHL Rock the Rink.cue"
 #>
 param(
-    [Parameter(Mandatory = $true)][string]$Disc,
+    [string]$Disc,
     [switch]$NoShortcut
 )
 # Not 'Stop': Windows PowerShell turns any native stderr line into a fatal error.
@@ -36,6 +39,19 @@ foreach ($tool in 'git', 'python') {
 }
 $pyver = & python -c "import sys; print(sys.version_info >= (3, 11))"
 if ($pyver -ne 'True') { throw 'Python 3.11 or newer is required.' }
+$linked = Join-Path $root 'disc\NHL Rock the Rink.cue'
+if (-not $Disc -and (Test-Path $linked)) {
+    $Disc = $linked
+    Write-Host "Using the disc from the previous install: $linked"
+}
+if (-not $Disc) {
+    Add-Type -AssemblyName System.Windows.Forms
+    $dlg = New-Object System.Windows.Forms.OpenFileDialog
+    $dlg.Title = 'Select your NHL Rock the Rink (USA) .cue file'
+    $dlg.Filter = 'CUE sheet (*.cue)|*.cue'
+    if ($dlg.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { throw 'No disc selected.' }
+    $Disc = $dlg.FileName
+}
 $cue = (Resolve-Path $Disc -ErrorAction Stop).Path
 if ([IO.Path]::GetExtension($cue) -ne '.cue') { throw "Pass the .cue file of your dump (got: $cue)" }
 
@@ -58,7 +74,8 @@ $env:Path = "$bin;$env:Path"
 $env:CXXFLAGS = '-DFMT_CONSTEVAL='
 
 Step 'Verifying the disc'
-Run python psxrecomp\psxrecomp_cli.py verify-disc --config game.toml --project-root . --disc $cue
+& python psxrecomp\psxrecomp_cli.py verify-disc --config game.toml --project-root . --disc $cue
+if ($LASTEXITCODE -ne 0) { throw "$cue is not a matching NHL Rock the Rink (USA, SLUS-01085) dump. See the hashes in the README." }
 
 Step 'Linking the disc into disc\'
 New-Item -ItemType Directory -Force disc | Out-Null
@@ -72,7 +89,7 @@ foreach ($line in Get-Content $cue) {
         }
     }
 }
-Copy-Item $cue 'disc\NHL Rock the Rink.cue' -Force
+if ($cue -ne $linked) { Copy-Item $cue $linked -Force -ErrorAction Stop }
 
 Step 'Recompiling the game from YOUR disc (writes generated\, takes a while)'
 Run python psxrecomp\psxrecomp_cli.py generate --config game.toml --project-root . --disc 'disc\NHL Rock the Rink.cue'

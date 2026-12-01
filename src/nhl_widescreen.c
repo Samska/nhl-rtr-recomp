@@ -43,8 +43,7 @@ PSX_MOD_CONSTRUCTOR(nhl_select_menu_provider) {
 
 /* Shared progress (NHL Challenge). The profile's team table in main RAM holds
  * one 16-byte record per team: +0 status (0 locked, 1 unlocked, 3 beaten),
- * +1..+3 skate / gear / stick upgrades (0x00 or 0xLL for level L; the all-star
- * teams hold 0x0f), then the tournament results and championship unlocks.
+ * +1..+3 skate / gear / stick upgrades (see upgrade_byte_ok), then the tournament results and championship unlocks.
  * Everything after +0 is kept per team by the game, so a new team starts the
  * championship from zero. This plugin keeps bytes +1..+15 identical on every
  * team: the first time a profile is seen it takes the most advanced team's
@@ -63,8 +62,11 @@ static int s_shared_valid = 0;
 static uint8_t s_shared[NHL_SHARED_BYTES];
 static uint32_t s_shared_profile = 0;
 
+/* An upgrade byte holds the equipped level (high nibble, 0..3) and a mask of
+ * the levels owned (low nibble: 0x11 = level 1, 0x23 = level 2 with levels 1
+ * and 2 owned); the all-star teams hold 0x0f. */
 static int upgrade_byte_ok(uint8_t v) {
-    return v == 0x00 || v == 0x11 || v == 0x22 || v == 0x33 || v == 0x0f;
+    return v == 0x0f || ((v >> 4) <= 3 && (v & 15) <= 7);
 }
 
 static uint32_t profile_name_hash(void) {
@@ -84,7 +86,7 @@ static unsigned progress_score(const uint8_t* r) {
     unsigned unlocks = 0, results = 0, items = 0;
     for (int k = 8; k < 16; ++k) unlocks += (r[k] & 15) + (r[k] >> 4);
     for (int k = 4; k < 8; ++k) results += (r[k] & 15) + (r[k] >> 4);
-    for (int k = 1; k < 4; ++k) items += r[k] & 15;
+    for (int k = 1; k < 4; ++k) items += r[k] >> 4;
     return unlocks * 4096u + results * 64u + items;
 }
 

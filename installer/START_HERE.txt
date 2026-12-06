@@ -1,0 +1,37 @@
+NHL Rock the Rink Recompiled @VERSION@ (Windows x64)
+====================================================
+
+NHL Rock the Rink (PS1, USA) recompiled to run natively on Windows, with 4K,
+widescreen 16:9 and other graphics upgrades.
+
+This download does NOT include the game disc. You need your own dump of
+NHL Rock the Rink (USA, SLUS-01085) as .cue + .bin.
+
+Play
+----
+1. Keep this folder somewhere you can write to (for example your Games folder,
+   not Program Files).
+2. Run NHL_Rock_the_Rink_Recompiled.exe.
+3. The first time, pick the .cue file of your dump. The game checks it and
+   remembers it.
+4. The launcher opens first: set things up there, then press PLAY.
+
+Settings and mods
+-----------------
+Graphics upgrades (4K, PGXP, xBR, 16x anisotropic, mipmaps), widescreen 16:9,
+blurred side bars and borderless fullscreen are on. Content mods are off.
+Change them in the launcher's Settings and Mods pages. In game, F10 opens a
+quick menu; F10 > System > Return to launcher goes back. Alt+Enter switches
+between fullscreen and a window. Memory cards are in the saves folder.
+
+Your dump must be the data track of 517174224 bytes,
+MD5 7716e2703cae647b647b560f77f2860e.
+
+More help: https://github.com/Samska/nhl-rtr-recomp
+
+License
+-------
+The project's own files are MIT. PSXRecomp is PolyForm Noncommercial 1.0.0
+with its author's additional permissions (see licenses\), so this program is
+for free, non-commercial use only: do not sell it. NHL Rock the Rink belongs to
+its respective owners; this project is not affiliated with them.

@@ -4,9 +4,11 @@
   Run it any of these ways:
     * double-click Install.bat
     * PowerShell:  irm https://raw.githubusercontent.com/Samska/nhl-rtr-recomp/main/install.ps1 | iex
+    * from a release download (Setup.exe or the zip), which needs no Git
 
   It installs Git and Python if missing (via winget), downloads or updates this
-  repository, asks for your NHL Rock the Rink .cue file and builds the game.
+  repository (a release download already holds it and skips Git), asks for
+  your NHL Rock the Rink .cue file and builds the game.
   Re-run it at any time to update.
 #>
 param([string]$Disc)  # optional: skip the file picker
@@ -38,13 +40,6 @@ function Winget-Install($id, $extra) {
     Refresh-Path
 }
 
-Say 'Checking Git'
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Host 'Git not found, installing it with winget...'
-    Winget-Install 'Git.Git' @()
-    if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fail 'Git installation failed. Install it from https://git-scm.com and retry.' }
-}
-
 Say 'Checking Python 3.11+'
 $py = Find-Python
 if (-not $py) {
@@ -56,15 +51,27 @@ if (-not $py) {
 # setup.ps1 calls "python": make sure that name resolves to this interpreter.
 $env:Path = (Split-Path -Parent $py) + ';' + $env:Path
 
-# Inside a checkout already (Install.bat / local run)? Otherwise clone one.
+# Inside a checkout or release download already (Install.bat / Setup.exe)? Otherwise clone one.
 $here = if ($PSScriptRoot) { $PSScriptRoot } else { '' }
 if ($here -and (Test-Path (Join-Path $here 'scripts\setup.ps1'))) {
     $dir = $here
 } else {
     $dir = $defaultDir
 }
+$snapshot = Test-Path (Join-Path $dir 'release-snapshot.txt')
 
-if (Test-Path (Join-Path $dir '.git')) {
+if (-not $snapshot) {
+    Say 'Checking Git'
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+        Write-Host 'Git not found, installing it with winget...'
+        Winget-Install 'Git.Git' @()
+        if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fail 'Git installation failed. Install it from https://git-scm.com and retry.' }
+    }
+}
+
+if ($snapshot) {
+    Say "Using the release package in $dir"
+} elseif (Test-Path (Join-Path $dir '.git')) {
     Say "Updating $dir"
     & git -C $dir pull --ff-only
     if ($LASTEXITCODE -ne 0) { Write-Host 'Could not update (local changes?). Continuing with the current version.' -ForegroundColor Yellow }

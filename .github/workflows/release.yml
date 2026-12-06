@@ -1,0 +1,113 @@
+# Builds the release downloads: a zip and a Windows Setup.exe.
+#
+# Both hold only this repository's files plus the psxrecomp and recomp-ui
+# sources (patched). They contain NO game data and no recompiled game code:
+# the user's own disc is needed, and the game is rebuilt on their PC.
+#
+# - Pull requests that touch the packaging: build both and upload them as a
+#   workflow artifact (no release).
+# - A pushed tag vX.Y.Z (or a manual run with a tag): publish a GitHub Release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'installer/**'
+      - 'tools/make_release.py'
+      - 'install.ps1'
+      - 'Install.bat'
+      - 'scripts/setup.ps1'
+      - 'patches/**'
+      - 'VERSION'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to release, e.g. v0.1.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          submodules: recursive
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Work out the version
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = '${{ github.event.inputs.tag }}'
+          if (-not $tag -and '${{ github.ref_type }}' -eq 'tag') { $tag = '${{ github.ref_name }}' }
+          $file = (Get-Content VERSION -Raw).Trim()
+          if ($tag) {
+            $v = $tag.TrimStart('v')
+            if ($v -ne $file) { throw "Tag $tag does not match VERSION ($file). Update VERSION first." }
+          } else {
+            $v = "$file-pr${{ github.event.number }}"
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Stage the package and zip
+        run: python tools/make_release.py --version ${{ steps.ver.outputs.version }} --out dist
+
+      - name: Build Setup.exe (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Could not install Inno Setup' }
+          }
+          & $iscc /Qp "/DAppVersion=${{ steps.ver.outputs.version }}" installer\nhl-rtr-recomp.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed ($LASTEXITCODE)" }
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Set-Location dist
+          Get-ChildItem *.zip, *.exe | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_ -Algorithm SHA256).Hash.ToLower(), $_.Name
+          } | Set-Content -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-rtr-recomp-${{ steps.ver.outputs.version }}
+          path: |
+            dist/*.zip
+            dist/*.exe
+            dist/SHA256SUMS.txt
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: steps.ver.outputs.tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ steps.ver.outputs.tag }}'
+          $v = '${{ steps.ver.outputs.version }}'
+          (Get-Content installer/release-notes.md -Raw).Replace('<version>', $v) | Set-Content -Encoding utf8 dist/notes.md
+          $files = @(Get-ChildItem dist\*.zip, dist\*.exe, dist\SHA256SUMS.txt | ForEach-Object FullName)
+          gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @files --clobber --repo $env:GITHUB_REPOSITORY
+          } else {
+            gh release create $tag @files --repo $env:GITHUB_REPOSITORY --title "NHL Rock the Rink Recompiled $v" --notes-file dist/notes.md
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'gh release failed' }

@@ -63,7 +63,8 @@ foreach ($dir in 'assets', 'bios', 'mods\bundled', 'overlay_toolchain') {
 foreach ($f in 'game.toml', 'game_options.toml') { Put (Join-Path $build $f) $f }
 
 # The overlay compiler path is specific to this PC; without it the game uses the bundled tcc.
-Set-Content -Encoding ascii -NoNewline (Join-Path $stage 'overlay_toolchain\compiler.txt') ''
+# (Set-Content rejects an empty value in Windows PowerShell 5.1.)
+[IO.File]::WriteAllText((Join-Path $stage 'overlay_toolchain\compiler.txt'), '')
 
 # Default settings: graphics upgrades, widescreen and blurred side bars on; content mods off.
 # A portable folder keeps its memory cards in its own saves\ folder.

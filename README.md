@@ -3,21 +3,25 @@
 **NHL Rock the Rink** (PS1, USA) running natively on Windows in 4K and widescreen,
 via static recompilation with [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp).
 
-> This repository contains **no game data**. You use your own disc dump and the
-> installer rebuilds the game from it on your PC.
+> This repository and its releases contain **no disc data**. You need your own disc dump:
+> the game reads it the first time you play.
 
 ## Install (Windows 10/11, x64)
 
 You need your own **NHL Rock the Rink (USA)** dump as `.cue` + `.bin`.
 
-**Easiest: the installer.** From the [latest release](https://github.com/Samska/nhl-rtr-recomp/releases/latest)
-download `NHL-Rock-the-Rink-Recomp-Setup-<version>.exe`, run it, pick your `.cue` file and keep
-the console window open while it builds the game (about 10 to 60 minutes the first time). If
-SmartScreen warns about an unsigned installer, choose **More info** > **Run anyway**. The release
-also has a `.zip` with the same files: extract it and double-click `Install.bat`. Release downloads
-already include PSXRecomp and the launcher, so they need no Git. To update, run a newer installer.
+### Download (recommended)
 
-**Or from PowerShell** (always the latest code):
+1. From the [latest release](https://github.com/Samska/nhl-rtr-recomp/releases/latest) download
+   `NHL-Rock-the-Rink-Recomp-Setup-v<version>.exe` and run it (no admin needed). If SmartScreen
+   warns about an unsigned installer, choose **More info** > **Run anyway**.
+   Or download the `.zip`, extract it to a folder you can write to and run
+   `NHL_Rock_the_Rink_Recompiled.exe`.
+2. The first time you play, pick your `.cue` file. The game checks it and remembers it.
+
+To update, run a newer Setup: your settings and memory cards are kept.
+
+### Build it yourself
 
 1. Open **PowerShell** and paste:
    ```powershell
@@ -90,11 +94,12 @@ rumble itself; turn VIBRATION off in the game's Options to stop it.
   run `upscale_new.bat`: it upscales the new dumps 4x into the pack. Turn **Dump textures** off again afterwards: capturing
   costs frame time (stutter). No textures are distributed here.
 
-- **Making a release** (maintainers): bump `VERSION`, then push a matching tag
-  (`git tag v0.1.0 && git push origin v0.1.0`). The Release workflow stages the package with
-  `tools/make_release.py` (it refuses disc data), builds the Inno Setup installer from
-  `installer/nhl-rtr-recomp.iss` and publishes both. Releases never contain game data or
-  recompiled game code.
+- **Making a release** (maintainers): bump `VERSION`, build with `scripts\setup.ps1`, then run
+  `.\scripts\package_release.ps1`. It stages only what the game needs from `build-release\`,
+  refuses disc data and personal files, and writes the portable zip, the Inno Setup installer
+  (`installer\nhl-rtr-recomp.iss`; Inno Setup is installed with winget if missing) and
+  `SHA256SUMS.txt` to `dist\`. Publish them as a GitHub Release for tag `v<version>` with
+  `installer\release-notes.md` as the notes.
 
 </details>
 
@@ -103,5 +108,5 @@ rumble itself; turn VIBRATION off in the game's Options to stop it.
 Files in this repository are [MIT](LICENSE). PSXRecomp is
 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)
 with the author's [additional permissions](https://github.com/RetroPortingToolKit/psxrecomp/blob/main/PERMISSIONS.md),
-so the executable you build is **for free, non-commercial use only**.
+so the executable (downloaded or built) is **for free, non-commercial use only**.
 NHL Rock the Rink belongs to its respective owners; this project is not affiliated with them.

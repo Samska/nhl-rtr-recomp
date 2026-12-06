@@ -33,8 +33,13 @@ function Run {
     if ($LASTEXITCODE -ne 0) { throw "Failed (exit $LASTEXITCODE): $($args -join ' ')" }
 }
 
+# A release download (zip or Setup.exe) ships the submodules already fetched and
+# patched, and marks itself with release-snapshot.txt: it needs no Git.
+$snapshot = Test-Path (Join-Path $root 'release-snapshot.txt')
+
 Step 'Checking prerequisites'
-foreach ($tool in 'git', 'python') {
+$tools = if ($snapshot) { @('python') } else { @('git', 'python') }
+foreach ($tool in $tools) {
     if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) { throw "$tool not found on PATH. See the README." }
 }
 $pyver = & python -c "import sys; print(sys.version_info >= (3, 11))"
@@ -55,13 +60,17 @@ if (-not $Disc) {
 $cue = (Resolve-Path $Disc -ErrorAction Stop).Path
 if ([IO.Path]::GetExtension($cue) -ne '.cue') { throw "Pass the .cue file of your dump (got: $cue)" }
 
-Step 'Fetching submodules (psxrecomp, recomp-ui)'
-Run git submodule update --init --recursive
+if ($snapshot) {
+    Write-Host "`nRelease package: psxrecomp and recomp-ui are included and already patched."
+} else {
+    Step 'Fetching submodules (psxrecomp, recomp-ui)'
+    Run git submodule update --init --recursive
 
-Step 'Applying local psxrecomp patches'
-foreach ($patch in Get-ChildItem (Join-Path $root 'patches') -Filter 'psxrecomp-*.patch' | Sort-Object Name) {
-    & git -C psxrecomp apply --reverse --check $patch.FullName 2>$null
-    if ($LASTEXITCODE -ne 0) { Run git -C psxrecomp apply $patch.FullName } else { Write-Host "$($patch.Name): already applied" }
+    Step 'Applying local psxrecomp patches'
+    foreach ($patch in Get-ChildItem (Join-Path $root 'patches') -Filter 'psxrecomp-*.patch' | Sort-Object Name) {
+        & git -C psxrecomp apply --reverse --check $patch.FullName 2>$null
+        if ($LASTEXITCODE -ne 0) { Run git -C psxrecomp apply $patch.FullName } else { Write-Host "$($patch.Name): already applied" }
+    }
 }
 
 Step 'Preparing toolchain (clang + cmake, shared cache)'
